@@ -197,19 +197,61 @@
   }
 
   // ==========================================================
+  // 모바일: 슬라이드 높이 측정 → 화면에 딱 맞는 슬라이드만 snap-fit 부여
+  //   - viewport보다 크지 않은 슬라이드 → snap 강제 정렬
+  //   - viewport보다 큰 슬라이드 → snap 해제 (자유 스크롤)
+  //   이걸 안 하면 긴 슬라이드의 아래쪽이 강제로 다음 슬라이드로 끌려감.
+  // ==========================================================
+  function updateSnapFit() {
+    if (!isMobile) {
+      slides.forEach(s => s.classList.remove('snap-fit'));
+      return;
+    }
+    const vh = window.innerHeight;
+    const tolerance = 4; // 픽셀 반올림 여유
+    slides.forEach(s => {
+      const h = s.getBoundingClientRect().height;
+      if (h <= vh + tolerance) {
+        s.classList.add('snap-fit');
+      } else {
+        s.classList.remove('snap-fit');
+      }
+    });
+  }
+
+  // ==========================================================
   // 초기화
   // ==========================================================
   function init() {
     if (isMobile) {
       // 모바일: cap-fill는 IO가 트리거할 때까지 0%로 둠
-      // (animateCapsIfNeeded 함수가 사용하는 originalCapWidths는 이미 캡쳐됨)
       renderMobileCounter(0);
+      // 폰트/이미지 로딩 후 높이가 바뀔 수 있으므로 두 번 측정
+      updateSnapFit();
+      setTimeout(updateSnapFit, 200);
+      setTimeout(updateSnapFit, 800);
+      // 폰트 로딩 완료 시 재측정
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateSnapFit);
+      }
+      // 이미지 로딩 완료 시 재측정
+      document.querySelectorAll('img').forEach(img => {
+        if (!img.complete) img.addEventListener('load', updateSnapFit, { once: true });
+      });
       setupObserver();
     } else {
+      slides.forEach(s => s.classList.remove('snap-fit'));
       renderDesktop();
     }
   }
   init();
+
+  // 리사이즈 시 snap-fit 재계산
+  let resizeT;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(updateSnapFit, 150);
+  });
 
   // ==========================================================
   // 미디어쿼리 변화 감지 — 리사이즈/회전 시 모드 전환

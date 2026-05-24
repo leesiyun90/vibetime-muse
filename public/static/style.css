@@ -1367,20 +1367,21 @@ html.print-mode .slide::after {
     overflow-y: auto;
     display: block;
 
-    /* snap */
-    scroll-snap-type: y mandatory;
+    /* snap — proximity로 부드럽게 끌어당김.
+       긴 슬라이드(snap-fit 없음) 안에선 snap이 안 걸려 자유 스크롤 */
+    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
   }
 
-  /* 슬라이드를 세로로 쌓고, 각 슬라이드를 snap 대상으로 */
+  /* 슬라이드 — 기본: 콘텐츠 양에 맞게 자라고, snap은 .snap-fit 클래스에만 부여 */
   html:not(.print-mode) .slide {
     position: relative;
     inset: auto;
     width: 100%;
-    min-height: 100svh; /* dynamic viewport height for mobile */
-    height: auto;
+    min-height: 100svh; /* 화면 채우되 */
+    height: auto;       /* 콘텐츠 크면 자라남 */
     opacity: 1;
     visibility: visible;
     transform: none !important;
@@ -1389,17 +1390,17 @@ html.print-mode .slide::after {
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
     overflow: visible;
-    scroll-snap-align: start;
-    scroll-snap-stop: always; /* 한 번 스와이프 = 한 슬라이드만 넘김 */
     scroll-margin-top: 0;
+    /* snap 기본 OFF — JS가 화면 크기 슬라이드에만 .snap-fit 부여 */
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
   }
 
-  /* 화면보다 긴 슬라이드는 snap 해제 (FAQ, 긴 텍스트 슬라이드 등) — 
-     :has() 미지원 브라우저에선 정상 동작하므로 무해함 */
-  html:not(.print-mode) .slide:has(.faq-list),
-  html:not(.print-mode) .slide:has(.comp-table),
-  html:not(.print-mode) .slide:has(.tier-grid) {
-    scroll-snap-align: none;
+  /* JS가 측정 후 화면(viewport)에 딱 맞는 슬라이드에만 부여 → 흡착
+     snap-stop: normal로 두어 빠른 스와이프 시 자연스럽게 통과 */
+  html:not(.print-mode) .slide.snap-fit {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
   }
 
   /* 첫 슬라이드는 위 여백 줄여 hero 답게 */
