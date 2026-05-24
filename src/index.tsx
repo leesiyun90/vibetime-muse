@@ -7,7 +7,7 @@ const MUSE_IMG = '/static/images/muse.jpg'
 const LIFESTYLE_IMG = '/static/images/lifestyle.jpg'
 
 // 외부 연결 (실제 운영 시 교체)
-const APPLY_FORM_URL = 'https://forms.gle/REPLACE_ME' // 구글폼 URL로 교체
+const APPLY_FORM_URL = 'https://forms.gle/1mLhjYebTYPKAUdr7' // 인터뷰 신청 구글폼
 
 app.get('/', (c) => {
   const isPrint = c.req.query('print') === '1'
