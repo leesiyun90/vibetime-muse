@@ -1335,34 +1335,268 @@ html.print-mode .slide::after {
   .problem-item { grid-template-columns: 100px 1fr; gap: 16px; }
 }
 
-@media (max-width: 640px) {
-  .top-bar { padding: 16px 20px; }
-  .slide { padding: 80px 20px 90px; }
-  .display { font-size: 30px; }
-  .title-xl { font-size: 26px; }
-  .title-lg { font-size: 22px; }
-  .nav-btn { width: 40px; height: 40px; }
-  .nav-prev { left: 10px; }
-  .nav-next { right: 10px; }
-  .hint { display: none; }
-  .rooms-grid { grid-template-columns: 1fr; }
-  .tier-grid { grid-template-columns: 1fr; gap: 14px; }
-  .benefit-grid { grid-template-columns: 1fr; gap: 0; }
-  .numbers-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .room-card, .tier-card { padding: 24px 20px; }
-  .text-half { padding: 28px 20px; }
+/* ============================================================
+   📱 MOBILE MODE — PPT를 세로 스크롤 long-form으로 자동 전환
+   (≤768px에서 활성, .print-mode일 때는 비활성)
+   ============================================================ */
+@media (max-width: 768px) {
+  html:not(.print-mode), html:not(.print-mode) body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* 데크는 자연 흐름으로 */
+  html:not(.print-mode) .deck {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+
+  /* 슬라이드를 세로로 쌓음 */
+  html:not(.print-mode) .slide {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 100svh; /* dynamic viewport height for mobile */
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none !important;
+    transition: none;
+    padding: 88px 22px 88px;
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+    overflow: visible;
+    scroll-margin-top: 0;
+  }
+
+  /* 첫 슬라이드는 위 여백 줄여 hero 답게 */
+  html:not(.print-mode) .slide.slide-hero {
+    min-height: 100svh;
+    padding-top: 108px;
+    padding-bottom: 64px;
+  }
+
+  /* 모든 자식 reveal 애니메이션 즉시 표시 */
+  html:not(.print-mode) .slide .slide-content > *,
+  html:not(.print-mode) .slide .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* 단, 화면에 들어올 때 fade-up 한 번씩 — IO로 부여 */
+  html:not(.print-mode) .slide.in-view .slide-content > *,
+  html:not(.print-mode) .slide.in-view .reveal {
+    animation: fadeUp 0.8s var(--ease-out) both;
+  }
+
+  /* 슬라이드 사이 부드러운 구분선 */
+  html:not(.print-mode) .slide + .slide {
+    border-top: 1px solid var(--line);
+  }
+
+  /* 좌우 네비 버튼은 모바일에선 숨김 (세로 스크롤이므로 불필요) */
+  html:not(.print-mode) .nav-btn { display: none !important; }
+
+  /* hint 숨김 */
+  html:not(.print-mode) .hint { display: none !important; }
+
+  /* dots는 화면 우측 세로 형태로 (옵션) — 일단 하단 가로 유지하되 가독성만 */
+  html:not(.print-mode) .dots {
+    position: fixed;
+    bottom: 14px;
+    gap: 5px;
+    max-width: 92vw;
+    background: rgba(250,248,244,0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  html:not(.print-mode) .dots button {
+    width: 5px; height: 5px;
+  }
+  html:not(.print-mode) .dots button.active { transform: scale(1.8); }
+
+  /* 상단바 */
+  html:not(.print-mode) .top-bar {
+    padding: 14px 18px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    background: rgba(250,248,244,0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(230,223,211,0.6);
+  }
+  html:not(.print-mode) .brand-mark { font-size: 16px; }
+  html:not(.print-mode) .brand-sub { font-size: 12px; }
+  html:not(.print-mode) .counter { font-size: 12px; }
+
+  /* === 타이포그래피 모바일 === */
+  .display    { font-size: 32px !important; line-height: 1.28 !important; margin-bottom: 24px; }
+  .title-xl   { font-size: 27px !important; line-height: 1.32 !important; margin-bottom: 22px; }
+  .title-lg   { font-size: 23px !important; line-height: 1.38 !important; margin-bottom: 18px; }
+  .subtitle   { font-size: 15px !important; margin-bottom: 28px; }
+  .lede       { font-size: 16px !important; line-height: 1.75 !important; }
+  .body-text  { font-size: 15px !important; line-height: 1.8 !important; }
+  .eyebrow    { font-size: 11px; letter-spacing: 0.28em; margin-bottom: 20px; }
+
+  /* === 그리드/카드 모바일 === */
+  .rooms-grid     { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  .tier-grid      { grid-template-columns: 1fr; gap: 12px; margin: 32px 0 24px; }
+  .tier-card.highlight { transform: none !important; }
+  .tier-card.highlight:hover { transform: translateY(-2px) !important; }
+  .benefit-grid   { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+  .numbers-grid   { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; }
+  .pillar-grid    { grid-template-columns: 1fr; gap: 12px; margin: 32px 0 16px; }
+  .pillar-card    { padding: 28px 22px; }
+  .pillar-card.pillar-featured { transform: none !important; }
+  .for-you-list   { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+
+  .room-card, .tier-card { padding: 26px 22px; }
+  .tier-name-en { font-size: 26px; }
+  .tier-desc { font-size: 13.5px; }
+  .tier-perks li { font-size: 12.5px; padding: 9px 0 9px 18px; }
+  .tier-ribbon { font-size: 9px; padding: 4px 8px; }
+
+  /* === split 레이아웃 === */
+  .slide-content.split { grid-template-columns: 1fr; gap: 28px; }
+
+  /* === 이미지 좌/우 슬라이드 === */
+  .slide-image-left, .slide-image-right {
+    flex-direction: column !important;
+    padding: 0 !important;
+  }
   .slide-image-left .image-half,
-  .slide-image-right .image-half { height: 24vh; }
-  .hero-meta, .promise-tags { flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .value-tags span { padding: 8px 14px; font-size: 12px; }
-  .cta-btn { padding: 16px 32px; font-size: 15px; }
-  .dots { bottom: 16px; gap: 6px; }
-  .comp-row { grid-template-columns: 1fr; padding: 16px 20px; }
-  .comp-foot { flex-direction: column; gap: 10px; }
-  .problem-item { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
-  .comp-tier-cell .tname { font-size: 17px; }
-  .num-value { font-size: 38px; }
-  .cap-diagram { padding: 18px 16px; }
-  .cap-row { grid-template-columns: 1fr; gap: 6px; padding: 10px 0; }
-  .cap-note { text-align: left; font-size: 12px; }
+  .slide-image-right .image-half {
+    width: 100% !important;
+    height: 38svh !important;
+    order: 0 !important;
+  }
+  .text-half {
+    padding: 36px 22px 64px !important;
+    padding-left: max(22px, env(safe-area-inset-left)) !important;
+    padding-right: max(22px, env(safe-area-inset-right)) !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 1;
+  }
+
+  /* === cap diagram === */
+  .cap-diagram { padding: 22px 18px; margin: 32px auto 36px; }
+  .cap-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .cap-label { font-size: 17px; }
+  .cap-note { text-align: left; font-size: 12.5px; }
+
+  /* === match flow === */
+  .match-flow { grid-template-columns: 1fr; gap: 14px; }
+  .match-side { padding: 24px 22px; }
+  .match-divider { transform: rotate(90deg); font-size: 18px; }
+
+  /* === comp table — 카드 형태로 === */
+  .comp-row {
+    grid-template-columns: 1fr;
+    padding: 16px 20px;
+    gap: 10px;
+  }
+  .comp-row.comp-head { display: none; }
+  .comp-row > div::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+    font-family: var(--sans);
+    text-transform: uppercase;
+  }
+  .comp-foot { flex-direction: column; gap: 8px; font-size: 12px; }
+  .comp-tier-cell .tname { font-size: 18px; }
+
+  /* === problem list === */
+  .problem-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+  }
+  .problem-label { font-size: 12px; }
+  .problem-text { font-size: 15px; }
+
+  /* === app steps === */
+  .app-step {
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .app-num { font-size: 12px; }
+  .app-step strong { font-size: 15px; }
+  .app-step p { font-size: 13px; }
+
+  /* === FAQ === */
+  .faq-list { margin-top: 28px; }
+  .faq-list summary { font-size: 15px; padding: 4px 0; }
+  .faq-list details p { font-size: 13.5px; line-height: 1.8; }
+  .faq-list details { padding: 14px 0; }
+
+  /* === numbers === */
+  .number-item { padding: 24px 16px; }
+  .num-value { font-size: 38px !important; margin-bottom: 12px; }
+  .num-label { font-size: 13px; padding-bottom: 10px; margin-bottom: 10px; }
+  .number-item p { font-size: 12px; }
+
+  /* === hero meta / promise tags / value tags === */
+  .hero-meta, .promise-tags {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .value-tags { gap: 8px; margin-top: 24px; }
+  .value-tags span { padding: 9px 14px; font-size: 12.5px; }
+
+  /* === check list === */
+  .check-list li { font-size: 14.5px; padding: 11px 0 11px 26px; }
+  .check-list li::before { top: 20px; width: 14px; }
+
+  /* === CTA — 손가락 hit target 보장 === */
+  .cta-btn {
+    padding: 18px 36px;
+    font-size: 16px;
+    min-height: 56px;
+    width: auto;
+    max-width: 92vw;
+    margin-top: 28px;
+  }
+  .cta-sub { font-size: 12.5px; padding: 0 8px; }
+
+  /* === footnote === */
+  .footnote { font-size: 12px; }
+
+  /* hero overlay 강도 살짝 더 (모바일에선 텍스트 더 잘 읽히게) */
+  .bg-overlay {
+    background: linear-gradient(180deg, rgba(250,248,244,0.88) 0%, rgba(250,248,244,0.95) 100%);
+  }
+
+  /* tier card maison 모바일 보정 */
+  .tier-card.maison { padding: 28px 22px; }
+}
+
+/* 아주 작은 화면 (≤380px) 추가 보정 */
+@media (max-width: 380px) {
+  .display { font-size: 28px !important; }
+  .title-xl { font-size: 24px !important; }
+  .numbers-grid { grid-template-columns: 1fr; }
+  .cta-btn { padding: 16px 28px; font-size: 15px; }
+  html:not(.print-mode) .slide { padding-left: 18px; padding-right: 18px; }
 }

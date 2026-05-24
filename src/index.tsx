@@ -15,7 +15,8 @@ app.get('/', (c) => {
 <html lang="ko" class="${isPrint ? 'print-mode' : ''}">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#faf8f4" />
 <title>VibeTime · Muse</title>
 <meta name="description" content="좋은 사람들과, 정당한 보상으로, 조용하고 안전하게. VibeTime Muse." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />

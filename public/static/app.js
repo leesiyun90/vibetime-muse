@@ -5,11 +5,6 @@
 (function () {
   // Skip controller in print mode
   if (document.documentElement.classList.contains('print-mode')) {
-    // Just set cap bars to their original widths immediately
-    document.querySelectorAll('.cap-fill').forEach(f => {
-      const w = f.getAttribute('style') || '';
-      // already inline; nothing to do
-    });
     return;
   }
 
@@ -22,6 +17,10 @@
   const slideCurrent = document.getElementById('slideCurrent');
   const slideTotal = document.getElementById('slideTotal');
   const hint = document.getElementById('hint');
+
+  // 모바일 여부 — CSS 미디어 쿼리와 동일 기준 (768px)
+  const mql = window.matchMedia('(max-width: 768px)');
+  let isMobile = mql.matches;
 
   let current = 0;
   let isAnimating = false;
@@ -84,7 +83,10 @@
     });
   }
 
-  function render() {
+  // ==========================================================
+  // 데스크탑 PPT 모드 render
+  // ==========================================================
+  function renderDesktop() {
     slides.forEach((slide, i) => {
       slide.classList.remove('active', 'prev');
       if (i === current) slide.classList.add('active');
@@ -95,8 +97,8 @@
     slideCurrent.textContent = String(current + 1).padStart(2, '0');
     progressFill.style.width = `${((current + 1) / total) * 100}%`;
 
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === total - 1;
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === total - 1;
 
     // Reset cap widths when leaving
     capFills.forEach(f => { f.style.width = '0%'; });
@@ -104,28 +106,141 @@
     animateNumbersIfNeeded();
   }
 
-  function goTo(idx) {
-    if (isAnimating) return;
-    if (idx < 0 || idx >= total) return;
-    if (idx === current) return;
-    isAnimating = true;
+  // ==========================================================
+  // 모바일 long-form 모드 render — IntersectionObserver 기반
+  // ==========================================================
+  function renderMobileCounter(idx) {
     current = idx;
-    render();
-    setTimeout(() => { isAnimating = false; }, 700);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    if (slideCurrent) slideCurrent.textContent = String(idx + 1).padStart(2, '0');
+    if (progressFill) progressFill.style.width = `${((idx + 1) / total) * 100}%`;
+  }
+
+  function render() {
+    if (isMobile) {
+      renderMobileCounter(current);
+    } else {
+      renderDesktop();
+    }
+  }
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total) return;
+    if (isMobile) {
+      // 모바일: 해당 슬라이드로 부드럽게 스크롤
+      const target = slides[idx];
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 0;
+      window.scrollTo({ top, behavior: 'smooth' });
+    } else {
+      if (isAnimating) return;
+      if (idx === current) return;
+      isAnimating = true;
+      current = idx;
+      renderDesktop();
+      setTimeout(() => { isAnimating = false; }, 700);
+    }
   }
 
   function next() { goTo(current + 1); }
   function prev() { goTo(current - 1); }
 
-  // Initial render
-  render();
+  // ==========================================================
+  // IntersectionObserver — 모바일에서 현재 보이는 슬라이드 추적
+  // ==========================================================
+  let observer = null;
+  function setupObserver() {
+    if (observer) { observer.disconnect(); observer = null; }
+    if (!isMobile) return;
 
-  // Click handlers
-  prevBtn.addEventListener('click', prev);
-  nextBtn.addEventListener('click', next);
+    observer = new IntersectionObserver((entries) => {
+      // 화면 중앙에 가장 가까운 슬라이드를 active로
+      let best = null;
+      let bestRatio = 0;
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+          bestRatio = entry.intersectionRatio;
+          best = entry.target;
+        }
+        // in-view 클래스 부여 (애니메이션 한 번)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+      if (best) {
+        const idx = slides.indexOf(best);
+        if (idx !== -1 && idx !== current) {
+          renderMobileCounter(idx);
+        }
+        // cap / number 애니메이션 트리거
+        if (best.querySelector('.cap-diagram')) {
+          capFills.forEach((f, i) => {
+            setTimeout(() => { f.style.width = originalCapWidths[i]; }, 150 + i * 100);
+          });
+        }
+        if (best.querySelector('.numbers-grid')) {
+          animateNumbersIfNeeded();
+        }
+      }
+    }, {
+      // 화면의 중앙 절반에 들어오면 active로
+      rootMargin: '-25% 0px -25% 0px',
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+    });
 
-  // Keyboard
+    slides.forEach(s => observer.observe(s));
+  }
+
+  // ==========================================================
+  // 초기화
+  // ==========================================================
+  function init() {
+    if (isMobile) {
+      // 모바일: cap-fill는 IO가 트리거할 때까지 0%로 둠
+      // (animateCapsIfNeeded 함수가 사용하는 originalCapWidths는 이미 캡쳐됨)
+      renderMobileCounter(0);
+      setupObserver();
+    } else {
+      renderDesktop();
+    }
+  }
+  init();
+
+  // ==========================================================
+  // 미디어쿼리 변화 감지 — 리사이즈/회전 시 모드 전환
+  // ==========================================================
+  function onMqlChange(e) {
+    isMobile = e.matches;
+    // 상태 초기화
+    current = 0;
+    slides.forEach(s => s.classList.remove('active', 'prev', 'in-view'));
+    capFills.forEach(f => { f.style.width = '0%'; });
+    numbersAnimated = false;
+    // 캡쳐된 number 원본을 복원
+    numberValues.forEach((n, idx) => { n.innerHTML = numberOriginals[idx]; });
+
+    if (isMobile) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    init();
+  }
+  if (mql.addEventListener) mql.addEventListener('change', onMqlChange);
+  else mql.addListener(onMqlChange); // Safari 호환
+
+  // ==========================================================
+  // dots 클릭은 양쪽 모드 모두 동작 (goTo가 분기 처리)
+  // ==========================================================
+  // 이미 dots 빌드 시 goTo(i) 연결됨
+
+  // ==========================================================
+  // 데스크탑 전용 핸들러 (모바일에선 미동작)
+  // ==========================================================
+  if (prevBtn) prevBtn.addEventListener('click', () => { if (!isMobile) prev(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { if (!isMobile) next(); });
+
+  // Keyboard — 데스크탑 전용
   document.addEventListener('keydown', (e) => {
+    if (isMobile) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault(); next();
@@ -138,10 +253,10 @@
     }
   });
 
-  // Wheel (throttled)
+  // Wheel — 데스크탑 전용
   let wheelLocked = false;
   document.addEventListener('wheel', (e) => {
-    // Allow scrolling inside FAQ or scrollable content
+    if (isMobile) return; // 모바일에선 네이티브 스크롤
     if (e.target.closest('.faq-list')) return;
     if (e.target.closest('.text-half')) {
       const el = e.target.closest('.text-half');
@@ -159,12 +274,13 @@
     setTimeout(() => { wheelLocked = false; }, 900);
   }, { passive: true });
 
-  // Touch swipe
+  // Touch swipe — 데스크탑 모드(태블릿 가로 등)에서만 좌우 스와이프
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartT = 0;
 
   document.addEventListener('touchstart', (e) => {
+    if (isMobile) return; // 모바일에선 네이티브 세로 스크롤만
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
@@ -172,6 +288,7 @@
   }, { passive: true });
 
   document.addEventListener('touchend', (e) => {
+    if (isMobile) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
