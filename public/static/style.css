@@ -1048,24 +1048,41 @@ strong { font-weight: 500; color: var(--ink); }
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 20px 44px;
-  background: #FEE500;
-  color: #181600;
+  padding: 20px 48px;
+  background: var(--ink);
+  color: var(--bg);
   text-decoration: none;
   font-family: var(--serif-kr);
   font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  border-radius: 4px;
-  transition: all 0.3s var(--ease);
+  border-radius: 2px;
+  transition: all 0.35s var(--ease);
   margin-top: 32px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  box-shadow: 0 8px 28px rgba(26,26,26,0.18);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+}
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(196,168,122,0.25), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s var(--ease);
 }
 .cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 38px rgba(26,26,26,0.28);
+  background: #000;
 }
-.cta-btn i { font-size: 18px; }
+.cta-btn:hover::before { transform: translateX(100%); }
+.cta-btn i {
+  font-size: 16px;
+  color: var(--accent-soft);
+}
+.cta-btn span { position: relative; z-index: 1; }
 
 .cta-sub {
   margin-top: 24px;
@@ -1140,6 +1157,120 @@ strong { font-weight: 500; color: var(--ink); }
 .dots button.active {
   background: var(--accent);
   transform: scale(1.6);
+}
+
+/* ============================================================
+   PRINT MODE — 1 슬라이드 = 1 페이지 (PDF 출력용)
+   ============================================================ */
+html.print-mode,
+html.print-mode body {
+  overflow: visible !important;
+  height: auto !important;
+  background: var(--bg);
+}
+
+html.print-mode .top-bar,
+html.print-mode .progress-bar,
+html.print-mode .nav-btn,
+html.print-mode .dots,
+html.print-mode .hint {
+  display: none !important;
+}
+
+html.print-mode .deck {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+/* PDF page = 1600 x 900 (16:9) */
+html.print-mode .slide {
+  position: relative !important;
+  inset: auto !important;
+  width: 1600px !important;
+  height: 900px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  padding: 80px 90px 70px;
+  overflow: hidden !important;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  margin: 0 auto;
+}
+html.print-mode .slide:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+html.print-mode .slide.active,
+html.print-mode .slide.prev {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.print-mode .slide-content > *,
+html.print-mode .reveal {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Image-half slides keep their layout */
+html.print-mode .slide-image-left,
+html.print-mode .slide-image-right {
+  padding: 0 !important;
+}
+html.print-mode .slide-image-left .image-half,
+html.print-mode .slide-image-right .image-half {
+  height: 900px;
+  width: 45%;
+}
+html.print-mode .text-half {
+  padding: 80px 70px;
+  max-height: 900px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* Hero / CTA bg slides */
+html.print-mode .slide-bg img {
+  width: 1600px;
+  height: 900px;
+}
+
+/* Cap diagram should not animate; show full widths */
+html.print-mode .cap-fill {
+  transition: none !important;
+}
+
+/* Each slide gets a page number footer (optional small mark) */
+html.print-mode .slide::after {
+  content: attr(data-index);
+  position: absolute;
+  bottom: 32px; right: 48px;
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-mute);
+  opacity: 0.6;
+  /* data-index is 0-based; just leave it as-is or hide */
+  display: none;
+}
+
+/* Print page setup */
+@media print {
+  @page {
+    size: 1600px 900px;
+    margin: 0;
+  }
+  html.print-mode .slide {
+    margin: 0;
+  }
 }
 
 /* HINT */

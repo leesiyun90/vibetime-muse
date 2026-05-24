@@ -7,11 +7,12 @@ const MUSE_IMG = '/static/images/muse.jpg'
 const LIFESTYLE_IMG = '/static/images/lifestyle.jpg'
 
 // 외부 연결 (실제 운영 시 교체)
-const KAKAO_URL = 'https://pf.kakao.com/'
+const APPLY_FORM_URL = 'https://forms.gle/REPLACE_ME' // 구글폼 URL로 교체
 
 app.get('/', (c) => {
+  const isPrint = c.req.query('print') === '1'
   return c.html(`<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="${isPrint ? 'print-mode' : ''}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -372,15 +373,15 @@ app.get('/', (c) => {
         오픈 플랫폼이 아닙니다.
       </p>
       <p class="body-text">
-        카카오톡 비공개 지원 → 운영팀 인터뷰 → 승인.<br/>
+        비공개 인터뷰 신청 → 운영팀 검수 → 승인.<br/>
         승인된 분께만 웹앱 초대 링크를 보내드립니다.
       </p>
       <div class="app-steps">
         <div class="app-step">
           <span class="app-num">01</span>
           <div>
-            <strong>카카오톡 비공개 지원</strong>
-            <p>간단한 프로필과 사진을 보내주세요.</p>
+            <strong>비공개 인터뷰 신청</strong>
+            <p>구글폼으로 간단한 프로필을 제출해주세요. 외부에 노출되지 않습니다.</p>
           </div>
         </div>
         <div class="app-step">
@@ -767,19 +768,19 @@ app.get('/', (c) => {
       <div class="bg-overlay bg-overlay-strong"></div>
     </div>
     <div class="slide-content center">
-      <p class="eyebrow">Apply Privately</p>
+      <p class="eyebrow">Apply for Interview</p>
       <h2 class="display">
         조용히,<br/>
         <em>시작해보세요.</em>
       </h2>
       <p class="lede">
-        지원과 문의는 카카오톡으로만 받습니다.<br/>
-        24시간 내 비공개로 회신드립니다.<br/>
+        모든 지원은 비공개 인터뷰 신청서로만 받습니다.<br/>
+        24시간 내 운영팀이 비공개로 회신드립니다.<br/>
         승인되신 분께만 웹앱 초대 링크가 발송됩니다.
       </p>
-      <a href="${KAKAO_URL}" target="_blank" rel="noopener" class="cta-btn">
-        <i class="fas fa-comment"></i>
-        <span>카카오톡으로 지원하기</span>
+      <a href="${APPLY_FORM_URL}" target="_blank" rel="noopener" class="cta-btn cta-btn-form">
+        <i class="fas fa-feather"></i>
+        <span>인터뷰 신청하기</span>
       </a>
       <p class="cta-sub">
         모든 정보는 비공개로 관리되며,<br/>

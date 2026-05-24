@@ -3,6 +3,16 @@
 // ============================================================
 
 (function () {
+  // Skip controller in print mode
+  if (document.documentElement.classList.contains('print-mode')) {
+    // Just set cap bars to their original widths immediately
+    document.querySelectorAll('.cap-fill').forEach(f => {
+      const w = f.getAttribute('style') || '';
+      // already inline; nothing to do
+    });
+    return;
+  }
+
   const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
   const prevBtn = document.getElementById('navPrev');
