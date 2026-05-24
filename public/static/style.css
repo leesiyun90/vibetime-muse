@@ -1340,34 +1340,38 @@ html.print-mode .slide::after {
    (≤768px에서 활성, .print-mode일 때는 비활성)
    ============================================================ */
 @media (max-width: 768px) {
-  /* 스크롤 컨테이너 = html.
-     scroll-snap-type: y mandatory → 한 슬라이드씩 무조건 정렬 (PPT처럼)
-     긴 슬라이드(FAQ/tier 등)는 아래에서 snap-align: none으로 예외 처리 */
+  /* ────────────────────────────────────────────────────────────
+     ✅ scroller는 .deck 하나로 통일.
+     html/body는 viewport 그 자체로 두고 (스크롤 안 됨),
+     .deck 컨테이너에서 스크롤 + snap을 처리한다.
+     → 이중 scroller 문제 해결 + iOS Safari snap 안정성 ↑
+     ──────────────────────────────────────────────────────────── */
   html:not(.print-mode) {
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     height: 100svh;
     -webkit-text-size-adjust: 100%;
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-    scroll-padding-top: 0;
-    -webkit-overflow-scrolling: touch; /* iOS 관성 스크롤 */
-    overscroll-behavior-y: contain;
   }
   html:not(.print-mode) body {
-    overflow-x: hidden;
-    overflow-y: visible;
-    height: auto;
-    min-height: 100svh;
+    overflow: hidden;
+    height: 100svh;
+    margin: 0;
+    padding: 0;
   }
 
-  /* 데크는 자연 흐름으로 */
+  /* 진짜 스크롤 컨테이너 = .deck */
   html:not(.print-mode) .deck {
     position: relative;
     width: 100%;
-    height: auto;
-    overflow: visible;
+    height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
     display: block;
+
+    /* snap */
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
   }
 
   /* 슬라이드를 세로로 쌓고, 각 슬라이드를 snap 대상으로 */

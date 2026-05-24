@@ -127,11 +127,12 @@
   function goTo(idx) {
     if (idx < 0 || idx >= total) return;
     if (isMobile) {
-      // 모바일: 해당 슬라이드로 부드럽게 스크롤
+      // 모바일: scroller(.deck) 안에서 해당 슬라이드로 스크롤
       const target = slides[idx];
-      if (!target) return;
-      const top = target.getBoundingClientRect().top + window.pageYOffset - 0;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const deck = document.getElementById('deck');
+      if (!target || !deck) return;
+      const top = target.offsetTop;
+      deck.scrollTo({ top, behavior: 'smooth' });
     } else {
       if (isAnimating) return;
       if (idx === current) return;
@@ -152,6 +153,8 @@
   function setupObserver() {
     if (observer) { observer.disconnect(); observer = null; }
     if (!isMobile) return;
+
+    const deck = document.getElementById('deck');
 
     observer = new IntersectionObserver((entries) => {
       // 화면 중앙에 가장 가까운 슬라이드를 active로
@@ -183,6 +186,8 @@
         }
       }
     }, {
+      // root를 .deck(실제 scroller)으로 지정
+      root: deck,
       // 화면의 중앙 절반에 들어오면 active로
       rootMargin: '-25% 0px -25% 0px',
       threshold: [0, 0.25, 0.5, 0.75, 1],
@@ -220,6 +225,9 @@
     numberValues.forEach((n, idx) => { n.innerHTML = numberOriginals[idx]; });
 
     if (isMobile) {
+      const deck = document.getElementById('deck');
+      if (deck) deck.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
     init();
