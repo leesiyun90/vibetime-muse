@@ -1341,17 +1341,18 @@ html.print-mode .slide::after {
    ============================================================ */
 @media (max-width: 768px) {
   /* 스크롤 컨테이너 = html.
-     scroll-snap-type: y proximity → 손 떼면 가까운 슬라이드에 부드럽게 정렬
-     (mandatory 대신 proximity로 둬서 긴 슬라이드도 자유롭게 스크롤 가능) */
+     scroll-snap-type: y mandatory → 한 슬라이드씩 무조건 정렬 (PPT처럼)
+     긴 슬라이드(FAQ/tier 등)는 아래에서 snap-align: none으로 예외 처리 */
   html:not(.print-mode) {
     overflow-x: hidden;
     overflow-y: auto;
     height: 100svh;
     -webkit-text-size-adjust: 100%;
-    scroll-snap-type: y proximity;
+    scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
     scroll-padding-top: 0;
     -webkit-overflow-scrolling: touch; /* iOS 관성 스크롤 */
+    overscroll-behavior-y: contain;
   }
   html:not(.print-mode) body {
     overflow-x: hidden;
@@ -1385,7 +1386,7 @@ html.print-mode .slide::after {
     padding-right: max(22px, env(safe-area-inset-right));
     overflow: visible;
     scroll-snap-align: start;
-    scroll-snap-stop: normal; /* 빠르게 스와이프하면 여러 장 넘김 허용 */
+    scroll-snap-stop: always; /* 한 번 스와이프 = 한 슬라이드만 넘김 */
     scroll-margin-top: 0;
   }
 
