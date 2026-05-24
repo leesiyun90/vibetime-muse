@@ -1340,11 +1340,24 @@ html.print-mode .slide::after {
    (≤768px에서 활성, .print-mode일 때는 비활성)
    ============================================================ */
 @media (max-width: 768px) {
-  html:not(.print-mode), html:not(.print-mode) body {
+  /* 스크롤 컨테이너 = html.
+     scroll-snap-type: y proximity → 손 떼면 가까운 슬라이드에 부드럽게 정렬
+     (mandatory 대신 proximity로 둬서 긴 슬라이드도 자유롭게 스크롤 가능) */
+  html:not(.print-mode) {
     overflow-x: hidden;
     overflow-y: auto;
-    height: auto;
+    height: 100svh;
     -webkit-text-size-adjust: 100%;
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+    -webkit-overflow-scrolling: touch; /* iOS 관성 스크롤 */
+  }
+  html:not(.print-mode) body {
+    overflow-x: hidden;
+    overflow-y: visible;
+    height: auto;
+    min-height: 100svh;
   }
 
   /* 데크는 자연 흐름으로 */
@@ -1356,7 +1369,7 @@ html.print-mode .slide::after {
     display: block;
   }
 
-  /* 슬라이드를 세로로 쌓음 */
+  /* 슬라이드를 세로로 쌓고, 각 슬라이드를 snap 대상으로 */
   html:not(.print-mode) .slide {
     position: relative;
     inset: auto;
@@ -1371,7 +1384,17 @@ html.print-mode .slide::after {
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
     overflow: visible;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal; /* 빠르게 스와이프하면 여러 장 넘김 허용 */
     scroll-margin-top: 0;
+  }
+
+  /* 화면보다 긴 슬라이드는 snap 해제 (FAQ, 긴 텍스트 슬라이드 등) — 
+     :has() 미지원 브라우저에선 정상 동작하므로 무해함 */
+  html:not(.print-mode) .slide:has(.faq-list),
+  html:not(.print-mode) .slide:has(.comp-table),
+  html:not(.print-mode) .slide:has(.tier-grid) {
+    scroll-snap-align: none;
   }
 
   /* 첫 슬라이드는 위 여백 줄여 hero 답게 */
