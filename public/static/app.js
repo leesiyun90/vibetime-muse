@@ -1,5 +1,5 @@
 // ============================================================
-// VibeTime · Muse — Slide Deck Controller
+// VibeTime · Muse — Slide Deck Controller v2
 // ============================================================
 
 (function () {
@@ -28,6 +28,52 @@
   });
   const dots = Array.from(dotsWrap.querySelectorAll('button'));
 
+  // Cap diagram: remember original widths and animate on activation
+  const capFills = document.querySelectorAll('.cap-fill');
+  const originalCapWidths = Array.from(capFills).map(f => f.style.width || getComputedStyle(f).width);
+  capFills.forEach(f => { f.style.width = '0%'; });
+
+  function animateCapsIfNeeded() {
+    const capSlide = document.querySelector('.slide.active .cap-diagram');
+    if (!capSlide) return;
+    capFills.forEach((f, i) => {
+      // small delay to let slide transition finish
+      setTimeout(() => { f.style.width = originalCapWidths[i]; }, 200 + i * 120);
+    });
+  }
+
+  // Numbers counter animation
+  const numberValues = document.querySelectorAll('.num-value');
+  const numberOriginals = Array.from(numberValues).map(n => n.innerHTML);
+  let numbersAnimated = false;
+
+  function animateNumbersIfNeeded() {
+    if (numbersAnimated) return;
+    const inSlide = document.querySelector('.slide.active .numbers-grid');
+    if (!inSlide) return;
+    numbersAnimated = true;
+    numberValues.forEach((n, idx) => {
+      const html = numberOriginals[idx];
+      // extract leading number
+      const match = html.match(/^(\d+)/);
+      if (!match) return;
+      const target = parseInt(match[1], 10);
+      const suffix = html.slice(match[1].length);
+      let cur = 0;
+      const duration = 1100;
+      const start = performance.now();
+      function step(ts) {
+        const p = Math.min(1, (ts - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        cur = Math.round(target * eased);
+        n.innerHTML = cur + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else n.innerHTML = html;
+      }
+      setTimeout(() => requestAnimationFrame(step), 150 + idx * 80);
+    });
+  }
+
   function render() {
     slides.forEach((slide, i) => {
       slide.classList.remove('active', 'prev');
@@ -41,6 +87,11 @@
 
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
+
+    // Reset cap widths when leaving
+    capFills.forEach(f => { f.style.width = '0%'; });
+    animateCapsIfNeeded();
+    animateNumbersIfNeeded();
   }
 
   function goTo(idx) {
@@ -50,7 +101,7 @@
     isAnimating = true;
     current = idx;
     render();
-    setTimeout(() => { isAnimating = false; }, 600);
+    setTimeout(() => { isAnimating = false; }, 700);
   }
 
   function next() { goTo(current + 1); }
@@ -65,6 +116,7 @@
 
   // Keyboard
   document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault(); next();
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -79,13 +131,22 @@
   // Wheel (throttled)
   let wheelLocked = false;
   document.addEventListener('wheel', (e) => {
-    // Allow scrolling inside FAQ details
+    // Allow scrolling inside FAQ or scrollable content
     if (e.target.closest('.faq-list')) return;
+    if (e.target.closest('.text-half')) {
+      const el = e.target.closest('.text-half');
+      const canScroll = el.scrollHeight > el.clientHeight;
+      if (canScroll) {
+        const atTop = el.scrollTop <= 0;
+        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+        if (!(atTop && e.deltaY < 0) && !(atBottom && e.deltaY > 0)) return;
+      }
+    }
     if (wheelLocked) return;
     if (Math.abs(e.deltaY) < 20) return;
     wheelLocked = true;
     if (e.deltaY > 0) next(); else prev();
-    setTimeout(() => { wheelLocked = false; }, 800);
+    setTimeout(() => { wheelLocked = false; }, 900);
   }, { passive: true });
 
   // Touch swipe
@@ -111,7 +172,7 @@
     if (dx < 0) next(); else prev();
   }, { passive: true });
 
-  // Hint fade after first interaction
+  // Hint fade
   let hinted = false;
   function hideHint() {
     if (hinted) return;
@@ -121,10 +182,9 @@
   ['keydown', 'click', 'touchstart', 'wheel'].forEach(ev => {
     document.addEventListener(ev, hideHint, { once: true, passive: true });
   });
-  // Auto fade after 6s
   setTimeout(hideHint, 6000);
 
-  // Prevent FAQ details from triggering swipe
+  // Prevent FAQ details from triggering navigation clicks
   document.querySelectorAll('.faq-list details').forEach(d => {
     d.addEventListener('click', e => e.stopPropagation());
   });

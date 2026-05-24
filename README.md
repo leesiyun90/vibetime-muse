@@ -1,91 +1,99 @@
-# VibeTime · Muse
+# VibeTime · Muse Landing (v2)
 
 ## Project Overview
 - **Name**: VibeTime Muse Landing
-- **Goal**: 뮤즈(참여자)용 비공개 서비스 소개 페이지. PPT 형식의 슬라이드 덱으로 14장의 슬라이드를 통해 VibeTime의 가치, 운영 방식, 보상 구조, 안전 정책을 차분하게 전달.
-- **Tone**: Light minimal · 라이트 베이지 / 세리프 / 정제된 호흡
+- **Goal**: 뮤즈(참여자) 입장의 비공개 서비스 제안서. 17장 슬라이드 덱으로 "좋은 사람들과 정당한 보상으로 안전하게 만날 수 있다"를 유혹하듯 설득.
+- **Tone**: Light minimal — 베이지/세리프/골드 액센트, 정제된 호흡
 - **Audience**: 잠재 뮤즈 (모델, 인플루언서, 디자이너, 스타일리스트 등)
 
 ## URLs
 - **Development**: https://3000-ioxvgget2bjx5dkcghwv1-ea026bf9.sandbox.novita.ai
-- **Target Production**: https://landing.vibetime.life/muse (배포 예정)
+- **Target Production**: https://landing.vibetime.life/muse
 
-## Deck Structure (14 slides)
-1. **Hero** — 당신의 매력과 시간이 가치 있게 대우받는 자리
-2. **Why VibeTime** — 좋은 자리는, 좋은 사람에게서 시작됩니다
-3. **Session Types** — 6가지 자리 유형 (Dinner / Lounge / Party / Business / Casual / Content)
-4. **Who We Look For** — 프로필보다, 그 사람이 만드는 분위기
-5. **Value 01 — 검증된 호스트** — 실명/사전검수/매너이력
-6. **Value 02 — 선택권** — 강제성 없음, 원하는 자리만
-7. **Value 03 — Compensation** — Standard / Private / Signature 3-Tier
-8. **How It Works** — 4-step 흐름 (지원 → 인터뷰 → 제안 → 참여/정산)
-9. **Safety & Privacy** — 노출 차단, 외부 비공개, 무단공유 금지
-10. **Benefits** — 6대 혜택 그리드
-11. **For You** — 6개 페르소나 매칭
-12. **FAQ** — 6개 자주 묻는 질문 (아코디언)
-13. **Trust / Promise** — 누구나 들어올 수 없는 구조
-14. **CTA** — 카카오톡 문의하기
+## Deck Structure (v2 — 17 slides)
+1. **Hero** — "좋은 사람들과, 정당한 보상으로, 조용히"
+2. **A Quiet Truth** — 기존 옵션(데이팅앱/소개/유흥)의 한계 공감
+3. **What VibeTime Is** — "만남이 아닙니다. 큐레이션입니다."
+4. **The Rooms** — 6개 세션 (NOW 1:1 / 2:2·3:3 / Private Dinner / Lounge / Business / Content)
+5. **The Four Tiers** ★ — Select / Privé / Prestige / Maison (메인 슬라이드, Maison 다크 디자인)
+6. **How Matching Works** ★ — 캡 다이어그램 + 양방향 매칭 (내가 지정 ↔ 상대가 지정)
+7. **Approval-Based Web App** — 카톡 지원 → 인터뷰 → 등급배정 → 웹앱 초대 (4-step)
+8. **Compensation** — 4-tier × 3-type 보상 테이블
+9. **Curated Hosts** — 검증된 호스트만
+10. **Your Choice, Always** — 강제 없음, 페널티 없음
+11. **Safety & Privacy** — 6대 안전 정책
+12. **If This Sounds Like You** — 6개 페르소나
+13. **Why Muses Choose VibeTime** — 9대 혜택 그리드
+14. **FAQ** — 8개 아코디언
+15. **VibeTime in Numbers** — 카운트업 애니메이션 (98% / 100% / 24h / 0)
+16. **Our Promise** — Trust 메시지
+17. **CTA** — 카카오톡 지원하기
 
-## Features (구현 완료)
-- **PPT-style 슬라이드 덱**: 14장의 전체 화면 슬라이드, 한 번에 한 장씩 노출
-- **네비게이션**:
-  - 키보드: ← → / PageUp PageDown / Space / Home / End
-  - 마우스 휠 (throttled, 800ms 잠금)
-  - 모바일 좌우 스와이프 (50px threshold)
-  - 좌우 화살표 버튼
-  - 하단 도트 클릭 점프
-- **상단 진행률 바** + 카운터(01/14)
-- **반응형**: 데스크탑 / 태블릿 / 모바일 (1024px / 640px 브레이크포인트)
-- **라이트 미니멀 디자인**:
-  - 컬러: `#faf8f4` (배경), `#9c7e4a` (액센트 골드), `#1a1a1a` (잉크)
-  - 폰트: Noto Serif KR + Cormorant Garamond + Inter
-- **CTA**: 카카오톡 문의 버튼 (현재 placeholder URL `https://pf.kakao.com/` — 실제 카카오톡 채널 URL로 교체 필요)
+## Features (v2 구현 완료)
+- **PPT-style 17장 슬라이드 덱** (한 장씩 풀스크린 노출)
+- **네비게이션**: ←/→ · PageUp/Down · Space · Home/End · 화살표 버튼 · 도트 · 마우스휠 · 스와이프
+- **상단 진행률 바** + 카운터(01/17)
+- **애니메이션**:
+  - 슬라이드 전환 (slide-in fade)
+  - 캡 다이어그램 바 (등급별 0% → 목표% 순차 채움)
+  - Numbers 카운트업 (0 → 98%, 0 → 100% 등)
+  - 컨텐츠 reveal (페이드업, 순차 딜레이)
+- **Tier 카드**: Maison은 다크모드(블랙+골드), Prestige는 Recommended 리본
+- **Compensation 테이블**: Prestige 행 강조, 모바일은 카드형으로 자동 전환
+- **반응형**: 1180px / 1024px / 640px 3단 브레이크포인트
+- **콘솔 에러 0개** 검증 완료
 
 ## Tech Stack
 - **Framework**: Hono (Cloudflare Pages)
 - **Build**: Vite + @hono/vite-build/cloudflare-pages
-- **Frontend**: Vanilla JS + CSS (CDN: Google Fonts, Font Awesome)
+- **Frontend**: Vanilla JS + CSS (CDN: Google Fonts — Noto Serif KR + Cormorant Garamond + Inter, Font Awesome)
 - **Runtime**: Cloudflare Workers
 
 ## Data Architecture
-- **Storage**: 없음 (정적 페이지)
-- **Form 처리**: 별도 백엔드 없이 카카오톡 외부 채널로 핸드오프
-- **이미지**: `/static/images/` (hero.jpg, muse.jpg, lifestyle.jpg)
+- **Storage**: 없음 (정적 제안 페이지)
+- **Form**: 별도 백엔드 없이 카카오톡 채널로 핸드오프
+- **Assets**: `/static/images/` (hero / muse / lifestyle .jpg)
 
 ## File Structure
 ```
 webapp/
 ├── src/
-│   ├── index.tsx        # Hono 메인 (전체 슬라이드 HTML 렌더링)
-│   └── renderer.tsx     # JSX 렌더러
+│   ├── index.tsx        # 17장 슬라이드 HTML 전체
+│   └── renderer.tsx
 ├── public/
-│   ├── favicon.ico
 │   └── static/
-│       ├── style.css    # 디자인 시스템 + 슬라이드 레이아웃
-│       ├── app.js       # 슬라이드 컨트롤러 (키보드/스와이프/휠)
-│       └── images/      # hero / muse / lifestyle 이미지
-├── ecosystem.config.cjs # PM2 설정
-├── wrangler.jsonc       # Cloudflare Pages 설정
-└── package.json
+│       ├── style.css    # 디자인 시스템 + 슬라이드 레이아웃 (v2)
+│       ├── app.js       # 슬라이드 컨트롤러 + 애니메이션
+│       └── images/
+├── ecosystem.config.cjs
+└── wrangler.jsonc
 ```
 
+## ⚠️ 배포 전 반드시 교체 필요
+1. **카카오톡 채널 URL**: `src/index.tsx` 상단 `KAKAO_URL` 상수
+2. **Compensation 금액 레인지 (Slide 08)**: 현재 placeholder
+   - Select: ₩30-50만 / Privé: ₩50-120만 / Prestige: ₩80-200만+ / Maison: ₩200-400만+
+3. **Numbers 수치 (Slide 15)**: 98% / 100% / 24h / 0 — 실제 운영 데이터로 교체
+4. **무드 이미지 3장**: AI 생성본 → 브랜드 자체 촬영본 권장
+5. **테마 세션 / 프리미엄 조건 구체 정의**: Prestige/Maison 등급 혜택 상세는 운영 정책 확정 후 보강
+
 ## User Guide
-1. 페이지 진입 시 1번 슬라이드(Hero)부터 자동 노출
-2. 키보드 ← → 또는 화면 좌우 화살표 버튼으로 이동
+1. 진입 시 1번 슬라이드(Hero) 자동 노출
+2. 키보드 ← → 또는 화면 양쪽 화살표 버튼으로 이동
 3. 모바일은 좌우 스와이프
-4. 14번 슬라이드(CTA)에서 "카카오톡으로 문의하기" 클릭 → 외부 카카오 채널 이동
+4. FAQ 슬라이드는 각 질문 클릭 시 답변 펼침
+5. 마지막 17번 슬라이드 "카카오톡으로 지원하기" → 외부 카카오 채널
 
 ## Recommended Next Steps
-1. **카카오톡 채널 URL 교체**: `src/index.tsx` 상단의 `KAKAO_URL` 상수를 실제 채널 URL로 변경
-2. **호스트 페이지(`/host`) 추가**: 동일 톤으로 호스트용 랜딩 페이지도 동일 사이트에 추가 가능
-3. **실제 무드 이미지 교체**: AI 생성 이미지 → 브랜드 자체 촬영 이미지로 교체
-4. **세션 보상 금액 검토**: Compensation 슬라이드의 ₩ 범위는 placeholder이므로 실제 정책에 맞춰 조정 필요
-5. **분석 도구**: GA4 / Plausible / Mixpanel 등 슬라이드별 도달률 추적
-6. **다국어**: 영문(EN) 버전 토글 (Hono로 `/muse/en` 라우트 분기)
-7. **Cloudflare Pages 배포**: `landing.vibetime.life/muse` 도메인 연결
+1. **카카오톡 채널 URL & 보상 레인지 확정 후 교체**
+2. **호스트용 페이지** `/host` 라우트로 동일 사이트에 추가
+3. **영문 토글** `/muse?lang=en` (Cormorant 폰트는 그대로 활용 가능)
+4. **GA4 / Mixpanel 슬라이드별 도달률 트래킹**
+5. **Cloudflare Pages 배포** → `landing.vibetime.life` 커스텀 도메인 연결
+6. **OG 이미지 / 메타 태그** 보강 (카카오톡 공유 시 미리보기)
 
 ## Deployment
 - **Platform**: Cloudflare Pages
-- **Status**: ✅ 개발/스테이징 (Novita sandbox)
-- **Production**: ❌ 미배포 (Cloudflare Pages 배포 시 `npm run deploy`)
-- **Last Updated**: 2026-05-24
+- **Status**: ✅ 개발 (Novita sandbox 가동 중)
+- **Production**: ❌ 미배포 — `npm run deploy`로 배포 가능
+- **Last Updated**: 2026-05-24 (v2)

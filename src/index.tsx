@@ -6,7 +6,7 @@ const HERO_IMG = '/static/images/hero.jpg'
 const MUSE_IMG = '/static/images/muse.jpg'
 const LIFESTYLE_IMG = '/static/images/lifestyle.jpg'
 
-// 카카오톡 문의 링크 (추후 실제 채널 URL로 교체)
+// 외부 연결 (실제 운영 시 교체)
 const KAKAO_URL = 'https://pf.kakao.com/'
 
 app.get('/', (c) => {
@@ -16,11 +16,11 @@ app.get('/', (c) => {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>VibeTime · Muse</title>
-<meta name="description" content="당신의 매력과 시간이 가치 있게 대우받는 자리. VibeTime Muse." />
+<meta name="description" content="좋은 사람들과, 정당한 보상으로, 조용하고 안전하게. VibeTime Muse." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
 <link href="/static/style.css" rel="stylesheet" />
 </head>
@@ -36,7 +36,7 @@ app.get('/', (c) => {
   <div class="counter">
     <span id="slideCurrent">01</span>
     <span class="counter-divider">/</span>
-    <span id="slideTotal">14</span>
+    <span id="slideTotal">17</span>
   </div>
 </header>
 
@@ -48,144 +48,438 @@ app.get('/', (c) => {
 <!-- 슬라이드 컨테이너 -->
 <main class="deck" id="deck">
 
-  <!-- SLIDE 1: HERO -->
+  <!-- ====================================================== -->
+  <!-- SLIDE 1 · HERO                                          -->
+  <!-- ====================================================== -->
   <section class="slide slide-hero" data-index="0">
     <div class="slide-bg">
       <img src="${HERO_IMG}" alt="" />
       <div class="bg-overlay"></div>
     </div>
-    <div class="slide-content center">
-      <p class="eyebrow">Private Access · For Muses</p>
+    <div class="slide-content center reveal">
+      <p class="eyebrow">By Invitation · For Muses Only</p>
       <h1 class="display">
-        당신의 매력과 시간이<br/>
-        <em>가치 있게 대우받는</em> 자리.
+        좋은 사람들과,<br/>
+        <em>정당한 보상</em>으로,<br/>
+        조용히 만날 수 있는 곳.
       </h1>
       <p class="lede">
-        VibeTime은 검증된 호스트의 자리에<br/>
-        뮤즈를 조용히 큐레이션합니다.
+        VibeTime은 승인 기반의 비공개 커뮤니티입니다.<br/>
+        당신의 시간이, 당신의 결로 대접받습니다.
       </p>
       <div class="hero-meta">
         <span>Curated</span>
         <span class="dot"></span>
         <span>Private</span>
         <span class="dot"></span>
-        <span>By Invitation</span>
+        <span>Approval-Based</span>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: 왜 뮤즈인가 -->
+  <!-- ====================================================== -->
+  <!-- SLIDE 2 · 진짜 문제 (공감)                              -->
+  <!-- ====================================================== -->
   <section class="slide" data-index="1">
-    <div class="slide-content split">
-      <div class="split-left">
-        <p class="eyebrow">Why VibeTime</p>
-        <h2 class="title-lg">
-          좋은 자리는,<br/>
-          좋은 사람에게서<br/>
-          시작됩니다.
-        </h2>
-      </div>
-      <div class="split-right">
-        <p class="body-text">
-          VibeTime은 단순한 매칭 앱이 아닙니다.
-        </p>
-        <p class="body-text">
-          호스트가 만들고 싶은 시간에<br/>
-          어울리는 분위기와 사람을 큐레이션합니다.
-        </p>
-        <p class="body-text">
-          뮤즈는 그 자리의 분위기를 완성하는<br/>
-          가장 중요한 존재입니다.
-        </p>
-        <p class="body-text muted">
-          당신의 시간은,<br/>
-          그만큼의 가치로 대우받아야 합니다.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: 어떤 자리에 가는가 -->
-  <section class="slide" data-index="2">
-    <div class="slide-content">
-      <p class="eyebrow center-text">What Kind of Sessions</p>
-      <h2 class="title-lg center-text">
-        파인다이닝부터 라운지까지,<br/>
-        결이 있는 자리만.
+    <div class="slide-content center">
+      <p class="eyebrow">A Quiet Truth</p>
+      <h2 class="title-xl">
+        괜찮은 사람을<br/>
+        괜찮은 자리에서 만나는 일은,<br/>
+        <em>여전히 어렵습니다.</em>
       </h2>
-      <div class="session-grid">
-        <div class="session-card">
-          <span class="session-num">01</span>
-          <h4>Private Dinner</h4>
-          <p>조용하고 깊은 대화가<br/>필요한 저녁</p>
+      <div class="problem-list">
+        <div class="problem-item">
+          <span class="problem-label">데이팅 앱</span>
+          <span class="problem-text">너무 가볍고 너무 공개적입니다</span>
         </div>
-        <div class="session-card">
-          <span class="session-num">02</span>
-          <h4>Lounge &amp; Bar</h4>
-          <p>세련된 분위기의<br/>가벼운 자리</p>
+        <div class="problem-item">
+          <span class="problem-label">지인 소개</span>
+          <span class="problem-text">번거롭고, 거절하기 어렵습니다</span>
         </div>
-        <div class="session-card">
-          <span class="session-num">03</span>
-          <h4>Private Party</h4>
-          <p>지인 모임 · 기념일<br/>프라이빗 이벤트</p>
+        <div class="problem-item">
+          <span class="problem-label">유흥 알바</span>
+          <span class="problem-text">결도, 안전도, 자존감도 지키기 어렵습니다</span>
         </div>
-        <div class="session-card">
-          <span class="session-num">04</span>
-          <h4>Business Social</h4>
-          <p>비즈니스 이후의<br/>자연스러운 마무리</p>
-        </div>
-        <div class="session-card">
-          <span class="session-num">05</span>
-          <h4>Casual Gathering</h4>
-          <p>편안하지만<br/>결 좋은 자리</p>
-        </div>
-        <div class="session-card">
-          <span class="session-num">06</span>
-          <h4>Content Session</h4>
-          <p>와인 · 음악 · 스타일<br/>주제가 있는 자리</p>
+        <div class="problem-item">
+          <span class="problem-label">일상의 만남</span>
+          <span class="problem-text">예측 불가능하고, 시간이 너무 듭니다</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 4: 어떤 뮤즈 -->
-  <section class="slide slide-image-left" data-index="3">
-    <div class="image-half">
-      <img src="${MUSE_IMG}" alt="" />
-    </div>
-    <div class="text-half">
-      <p class="eyebrow">Who We Look For</p>
-      <h2 class="title-lg">
-        프로필보다,<br/>
-        그 사람이 만드는<br/>
-        분위기를 봅니다.
-      </h2>
-      <ul class="check-list">
-        <li>대화를 자연스럽게 이어가는 사람</li>
-        <li>리액션이 좋고 분위기를 읽는 사람</li>
-        <li>자신만의 스타일과 감각이 있는 사람</li>
-        <li>음악, 와인, 패션 등 콘텐츠가 있는 사람</li>
-        <li>매너 있고 정돈된 결을 가진 사람</li>
-      </ul>
-      <p class="footnote">
-        외적인 조건만으로 선별되지 않습니다.<br/>
-        VibeTime이 보는 기준은, 결입니다.
+      <p class="lede muted" style="margin-top:32px">
+        그래서 VibeTime이 만들어졌습니다.
       </p>
     </div>
   </section>
 
-  <!-- SLIDE 5: 핵심 가치 1 - 검증된 호스트 -->
-  <section class="slide" data-index="4">
+  <!-- ====================================================== -->
+  <!-- SLIDE 3 · What VibeTime Is                               -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="2">
+    <div class="slide-content split">
+      <div class="split-left">
+        <p class="eyebrow">What VibeTime Is</p>
+        <h2 class="title-lg">
+          만남이 아닙니다.<br/>
+          <em>큐레이션</em>입니다.
+        </h2>
+      </div>
+      <div class="split-right">
+        <p class="body-text">
+          VibeTime은 검증된 호스트가<br/>
+          원하는 분위기·예산·목적의 자리를 요청하고,
+        </p>
+        <p class="body-text">
+          그 자리에 어울리는 뮤즈를<br/>
+          운영팀이 조용히 큐레이션하는 서비스입니다.
+        </p>
+        <p class="body-text">
+          뮤즈는 사전에 모든 정보를 확인하고<br/>
+          본인이 원할 때만 응하면 됩니다.
+        </p>
+        <p class="body-text muted">
+          어색한 인사도, 불필요한 노출도,<br/>
+          억지스러운 분위기도 없습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 4 · The Rooms (세션 유형)                          -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="3">
+    <div class="slide-content">
+      <p class="eyebrow center-text">The Rooms</p>
+      <h2 class="title-lg center-text">
+        결이 있는 자리만 큐레이션됩니다.
+      </h2>
+      <p class="subtitle center-text">
+        파인다이닝 한 곳, 라운지 한 잔, 캐주얼한 술자리까지.<br/>
+        장소보다 자리의 결을 먼저 봅니다.
+      </p>
+
+      <div class="rooms-grid">
+        <div class="room-card">
+          <span class="room-tag">Instant</span>
+          <h4>NOW 1 : 1</h4>
+          <p>지금 가능한 1:1 자리.<br/>일정에 갇히지 않는 자유로움.</p>
+        </div>
+        <div class="room-card">
+          <span class="room-tag">Group</span>
+          <h4>2 : 2 · 3 : 3</h4>
+          <p>친구와 함께 가도 좋은,<br/>가벼운 그룹 세션.</p>
+        </div>
+        <div class="room-card">
+          <span class="room-tag">Intimate</span>
+          <h4>Private Dinner</h4>
+          <p>조용한 대화가 흐르는<br/>한 끼의 저녁.</p>
+        </div>
+        <div class="room-card">
+          <span class="room-tag">Refined</span>
+          <h4>Lounge &amp; Bar</h4>
+          <p>음악과 한 잔,<br/>분위기가 있는 자리.</p>
+        </div>
+        <div class="room-card">
+          <span class="room-tag">Social</span>
+          <h4>Business Social</h4>
+          <p>비즈니스 이후<br/>자연스러운 마무리.</p>
+        </div>
+        <div class="room-card">
+          <span class="room-tag">Themed</span>
+          <h4>Content Session</h4>
+          <p>와인 · 음악 · 스타일,<br/>주제가 있는 자리.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 5 · 4 TIERS (핵심)                                 -->
+  <!-- ====================================================== -->
+  <section class="slide slide-tiers" data-index="4">
+    <div class="slide-content">
+      <p class="eyebrow center-text">The Four Tiers</p>
+      <h2 class="title-lg center-text">
+        당신의 결에 맞는 등급이 있습니다.
+      </h2>
+      <p class="subtitle center-text">
+        VibeTime의 뮤즈는 네 개의 등급으로 구성됩니다.<br/>
+        등급은 자리의 격을 정의하고, 보상의 기준이 됩니다.
+      </p>
+
+      <div class="tier-grid">
+
+        <div class="tier-card">
+          <div class="tier-head">
+            <div class="tier-name-en">Select</div>
+            <div class="tier-name-kr">셀렉트</div>
+          </div>
+          <div class="tier-tagline">입문 등급</div>
+          <p class="tier-desc">
+            NOW 1:1부터 2:2·3:3 파티까지<br/>
+            모든 세션에 참여할 수 있습니다.
+          </p>
+          <ul class="tier-perks">
+            <li>전 세션 참여 가능</li>
+            <li>기본 보상 적용</li>
+            <li>활동 이력 누적</li>
+          </ul>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-head">
+            <div class="tier-name-en">Privé</div>
+            <div class="tier-name-kr">프리베</div>
+          </div>
+          <div class="tier-tagline">초대 우선권</div>
+          <p class="tier-desc">
+            초대 우선권과 상위 자리 노출이<br/>
+            늘어납니다.
+          </p>
+          <ul class="tier-perks">
+            <li>초대 우선 매칭</li>
+            <li>상위 자리 노출 +</li>
+            <li>보상 레인지 상향</li>
+          </ul>
+        </div>
+
+        <div class="tier-card highlight">
+          <div class="tier-ribbon">Recommended</div>
+          <div class="tier-head">
+            <div class="tier-name-en">Prestige</div>
+            <div class="tier-name-kr">프레스티지</div>
+          </div>
+          <div class="tier-tagline">테마 세션 접근</div>
+          <p class="tier-desc">
+            상위 호스트의 초대 우선권과<br/>
+            테마 세션 접근권이 부여됩니다.
+          </p>
+          <ul class="tier-perks">
+            <li>상위 호스트 우선 매칭</li>
+            <li>테마 세션 전용 접근</li>
+            <li>프리미엄 보상 레인지</li>
+          </ul>
+        </div>
+
+        <div class="tier-card maison">
+          <div class="tier-head">
+            <div class="tier-name-en">Maison</div>
+            <div class="tier-name-kr">메종</div>
+          </div>
+          <div class="tier-tagline">최고 등급</div>
+          <p class="tier-desc">
+            비공개 특별 자리와<br/>
+            프리미엄 조건이 제공됩니다.
+          </p>
+          <ul class="tier-perks">
+            <li>비공개 특별 자리</li>
+            <li>프리미엄 조건 일체</li>
+            <li>운영팀 1:1 케어</li>
+          </ul>
+        </div>
+
+      </div>
+      <p class="footnote center-text">
+        모든 등급은 운영팀의 인터뷰와 검수를 거쳐 배정됩니다.<br/>
+        활동 이력에 따라 등급은 변경될 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 6 · 양방향 매칭 + 캡 구조                          -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="5">
+    <div class="slide-content">
+      <p class="eyebrow center-text">How Matching Works</p>
+      <h2 class="title-lg center-text">
+        위로는 캡, 아래로는 자유.
+      </h2>
+      <p class="subtitle center-text">
+        등급은 받을 수 있는 자리의 <em>상한</em>을 정합니다.<br/>
+        그 아래는 언제든 자유롭게 선택할 수 있습니다.
+      </p>
+
+      <!-- 캡 다이어그램 -->
+      <div class="cap-diagram">
+        <div class="cap-row cap-maison">
+          <span class="cap-label">Maison</span>
+          <div class="cap-bar"><div class="cap-fill" style="width:100%"></div></div>
+          <span class="cap-note">모든 자리 접근</span>
+        </div>
+        <div class="cap-row cap-prestige">
+          <span class="cap-label">Prestige</span>
+          <div class="cap-bar"><div class="cap-fill" style="width:78%"></div></div>
+          <span class="cap-note">테마 세션까지</span>
+        </div>
+        <div class="cap-row cap-prive">
+          <span class="cap-label">Privé</span>
+          <div class="cap-bar"><div class="cap-fill" style="width:56%"></div></div>
+          <span class="cap-note">상위 자리 일부</span>
+        </div>
+        <div class="cap-row cap-select">
+          <span class="cap-label">Select</span>
+          <div class="cap-bar"><div class="cap-fill" style="width:34%"></div></div>
+          <span class="cap-note">기본 세션</span>
+        </div>
+      </div>
+
+      <!-- 양방향 매칭 -->
+      <div class="match-flow">
+        <div class="match-side">
+          <div class="match-num">A</div>
+          <h4>당신이 지정합니다</h4>
+          <p>
+            원하는 등급의 호스트만 받겠다고<br/>
+            기준을 정해두면, 그 자리만 제안됩니다.
+          </p>
+        </div>
+        <div class="match-divider">
+          <i class="fas fa-arrows-left-right"></i>
+        </div>
+        <div class="match-side">
+          <div class="match-num">B</div>
+          <h4>상대가 지정합니다</h4>
+          <p>
+            호스트가 원하는 등급으로 초대를 보내고,<br/>
+            당신이 응할지 선택합니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="footnote center-text">
+        어떤 경우에도 최종 수락은 본인의 선택입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 7 · 승인 기반 웹앱                                 -->
+  <!-- ====================================================== -->
+  <section class="slide slide-image-left" data-index="6">
+    <div class="image-half">
+      <img src="${MUSE_IMG}" alt="" />
+    </div>
+    <div class="text-half">
+      <p class="eyebrow">Approval-Based Web App</p>
+      <h2 class="title-lg">
+        승인된 사람만<br/>
+        들어올 수 있습니다.
+      </h2>
+      <p class="body-text">
+        VibeTime은 누구나 다운로드해서 쓰는<br/>
+        오픈 플랫폼이 아닙니다.
+      </p>
+      <p class="body-text">
+        카카오톡 비공개 지원 → 운영팀 인터뷰 → 승인.<br/>
+        승인된 분께만 웹앱 초대 링크를 보내드립니다.
+      </p>
+      <div class="app-steps">
+        <div class="app-step">
+          <span class="app-num">01</span>
+          <div>
+            <strong>카카오톡 비공개 지원</strong>
+            <p>간단한 프로필과 사진을 보내주세요.</p>
+          </div>
+        </div>
+        <div class="app-step">
+          <span class="app-num">02</span>
+          <div>
+            <strong>운영팀 인터뷰 &amp; 검수</strong>
+            <p>비대면 또는 짧은 대면 미팅으로 결을 확인합니다.</p>
+          </div>
+        </div>
+        <div class="app-step">
+          <span class="app-num">03</span>
+          <div>
+            <strong>등급 배정 &amp; 웹앱 초대</strong>
+            <p>승인 시 등급이 배정되고 웹앱 링크가 발송됩니다.</p>
+          </div>
+        </div>
+        <div class="app-step">
+          <span class="app-num">04</span>
+          <div>
+            <strong>자유로운 활동</strong>
+            <p>제안을 받아보고, 원하는 자리만 수락합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 8 · COMPENSATION                                   -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="7">
+    <div class="slide-content">
+      <p class="eyebrow center-text">Compensation</p>
+      <h2 class="title-lg center-text">
+        시간에 대한, 분명한 보상.
+      </h2>
+      <p class="subtitle center-text">
+        등급과 세션 형태에 따라 보상 레인지가 명확히 정해져 있습니다.<br/>
+        모든 금액은 세션 시작 전 합의되며, 사후 변경되지 않습니다.
+      </p>
+
+      <div class="comp-table">
+        <div class="comp-row comp-head">
+          <div>등급</div>
+          <div>기본 세션</div>
+          <div>프라이빗 / 테마</div>
+          <div>특별 자리</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-tier-cell"><span class="tname">Select</span><span class="ksub">셀렉트</span></div>
+          <div>₩ 30 – 50<span class="man">만</span></div>
+          <div>—</div>
+          <div>—</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-tier-cell"><span class="tname">Privé</span><span class="ksub">프리베</span></div>
+          <div>₩ 50 – 80<span class="man">만</span></div>
+          <div>₩ 80 – 120<span class="man">만</span></div>
+          <div>—</div>
+        </div>
+        <div class="comp-row featured-row">
+          <div class="comp-tier-cell"><span class="tname">Prestige</span><span class="ksub">프레스티지</span></div>
+          <div>₩ 80 – 120<span class="man">만</span></div>
+          <div>₩ 120 – 200<span class="man">만</span></div>
+          <div>₩ 200<span class="man">만 +</span></div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-tier-cell"><span class="tname">Maison</span><span class="ksub">메종</span></div>
+          <div>—</div>
+          <div>₩ 200 – 400<span class="man">만</span></div>
+          <div>별도 협의</div>
+        </div>
+      </div>
+
+      <div class="comp-foot">
+        <span><i class="fas fa-clock"></i> 세션 기준 2–4시간</span>
+        <span><i class="fas fa-car-side"></i> 교통·이동 별도 지원</span>
+        <span><i class="fas fa-circle-check"></i> 영업일 내 정산</span>
+      </div>
+      <p class="footnote center-text">
+        * 상기 금액은 일반 운영 기준 가이드라인이며, 세션별 상세 조건은 사전 안내됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 9 · CURATED HOSTS                                  -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="8">
     <div class="slide-content center">
-      <p class="eyebrow">Value 01</p>
+      <p class="eyebrow">Curated Hosts</p>
       <h2 class="title-xl">
         검증된 호스트만<br/>
         만나게 됩니다.
       </h2>
       <div class="value-detail">
         <p>
-          VibeTime의 호스트는 본인 인증, 사전 검수,<br/>
-          매너 이력 관리를 거친 회원만 활동합니다.
+          VibeTime의 호스트는 실명 인증, 사전 검수,<br/>
+          매너 이력 관리를 통과한 회원만 활동합니다.
         </p>
         <p>
           누구나 들어올 수 없는 구조가<br/>
@@ -193,125 +487,45 @@ app.get('/', (c) => {
         </p>
       </div>
       <div class="value-tags">
-        <span>실명 인증</span>
-        <span>사전 검수</span>
-        <span>매너 이력</span>
-        <span>비매너 영구 차단</span>
+        <span><i class="fas fa-id-card"></i> 실명 인증</span>
+        <span><i class="fas fa-magnifying-glass"></i> 사전 검수</span>
+        <span><i class="fas fa-star-half-stroke"></i> 매너 이력 관리</span>
+        <span><i class="fas fa-ban"></i> 비매너 영구 차단</span>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: 핵심 가치 2 - 선택권 -->
-  <section class="slide" data-index="5">
+  <!-- ====================================================== -->
+  <!-- SLIDE 10 · CHOICE (선택권)                               -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="9">
     <div class="slide-content center">
-      <p class="eyebrow">Value 02</p>
+      <p class="eyebrow">Your Choice, Always</p>
       <h2 class="title-xl">
-        강제성은 없습니다.<br/>
-        원하는 자리만 선택하세요.
+        강제는 없습니다.<br/>
+        <em>원하는 자리만</em> 선택하세요.
       </h2>
       <div class="value-detail">
         <p>
-          모든 세션 제안은<br/>
-          뮤즈가 직접 수락 여부를 결정합니다.
+          모든 세션은 호스트 정보, 장소, 목적, 분위기, 보상이<br/>
+          사전에 안내된 뒤 당신의 수락으로 시작됩니다.
         </p>
         <p>
-          호스트 정보, 장소, 목적, 예상 분위기, 예산을<br/>
-          미리 확인한 뒤 응할지 결정할 수 있습니다.
+          맞지 않으면 거절해도 됩니다.<br/>
+          <strong>어떤 페널티도, 등급 하락도 없습니다.</strong>
         </p>
         <p class="muted">
-          맞지 않는 자리는 거절해도 괜찮습니다.<br/>
-          어떤 페널티도 없습니다.
+          한 달에 한 번이어도, 분기에 한 번이어도<br/>
+          당신의 페이스대로 활동할 수 있습니다.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: 핵심 가치 3 - 수익 구조 -->
-  <section class="slide" data-index="6">
-    <div class="slide-content">
-      <p class="eyebrow center-text">Value 03 · Compensation</p>
-      <h2 class="title-lg center-text">
-        시간에 대한 정당한 보상.
-      </h2>
-      <p class="subtitle center-text">
-        세션 유형, 길이, 장소, 콘텐츠 기여도에 따라<br/>
-        명확한 기준으로 책정됩니다.
-      </p>
-
-      <div class="comp-grid">
-        <div class="comp-card">
-          <div class="comp-tier">Standard</div>
-          <div class="comp-range">₩ 30 – 50<span>만</span></div>
-          <ul>
-            <li>Lounge · Bar</li>
-            <li>Casual Gathering</li>
-            <li>2 – 3 시간</li>
-          </ul>
-        </div>
-        <div class="comp-card featured">
-          <div class="comp-tier">Private</div>
-          <div class="comp-range">₩ 50 – 100<span>만</span></div>
-          <ul>
-            <li>Private Dinner</li>
-            <li>Business Social</li>
-            <li>2 – 4 시간</li>
-          </ul>
-        </div>
-        <div class="comp-card">
-          <div class="comp-tier">Signature</div>
-          <div class="comp-range">₩ 100<span>만 +</span></div>
-          <ul>
-            <li>Private Party · Event</li>
-            <li>Content Session</li>
-            <li>장시간 · 특별 구성</li>
-          </ul>
-        </div>
-      </div>
-      <p class="footnote center-text">
-        모든 정산은 세션 종료 후 영업일 기준 안내됩니다.<br/>
-        교통/이동/스타일 케어 별도 지원 가능.
-      </p>
-    </div>
-  </section>
-
-  <!-- SLIDE 8: 운영 방식 -->
-  <section class="slide" data-index="7">
-    <div class="slide-content">
-      <p class="eyebrow center-text">How It Works</p>
-      <h2 class="title-lg center-text">
-        조용하고 단정한 흐름.
-      </h2>
-
-      <div class="flow">
-        <div class="flow-step">
-          <div class="flow-num">01</div>
-          <h4>비공개 지원</h4>
-          <p>카카오톡으로 간단한<br/>프로필을 보내주세요.</p>
-        </div>
-        <div class="flow-arrow"><i class="fas fa-arrow-right-long"></i></div>
-        <div class="flow-step">
-          <div class="flow-num">02</div>
-          <h4>승인 인터뷰</h4>
-          <p>비대면 또는 대면으로<br/>짧은 컨택이 진행됩니다.</p>
-        </div>
-        <div class="flow-arrow"><i class="fas fa-arrow-right-long"></i></div>
-        <div class="flow-step">
-          <div class="flow-num">03</div>
-          <h4>세션 제안</h4>
-          <p>맞는 자리만<br/>비공개로 안내됩니다.</p>
-        </div>
-        <div class="flow-arrow"><i class="fas fa-arrow-right-long"></i></div>
-        <div class="flow-step">
-          <div class="flow-num">04</div>
-          <h4>참여 &amp; 정산</h4>
-          <p>편안하게 자리에.<br/>정산은 빠르고 명확하게.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 9: 안전과 프라이버시 -->
-  <section class="slide slide-image-right" data-index="8">
+  <!-- ====================================================== -->
+  <!-- SLIDE 11 · SAFETY                                        -->
+  <!-- ====================================================== -->
+  <section class="slide slide-image-right" data-index="10">
     <div class="text-half">
       <p class="eyebrow">Safety &amp; Privacy</p>
       <h2 class="title-lg">
@@ -323,66 +537,28 @@ app.get('/', (c) => {
         제한적으로 공개됩니다.
       </p>
       <ul class="check-list">
-        <li>실명 / 연락처는 외부 비공개</li>
-        <li>모든 세션은 운영팀이 사전 검수</li>
-        <li>이상 상황 발생 시 즉시 회수 가능</li>
-        <li>비매너 호스트 영구 차단 정책</li>
+        <li>실명 · 연락처 외부 비공개</li>
+        <li>모든 세션 운영팀 사전 검수</li>
+        <li>24시간 운영팀 안전 라인</li>
+        <li>이상 상황 발생 시 즉시 회수</li>
         <li>SNS · 사진 무단 공유 금지 약정</li>
+        <li>비매너 호스트 영구 차단 정책</li>
       </ul>
+      <p class="footnote">
+        VibeTime은 뮤즈의 안전을 첫 번째 기준으로 운영됩니다.
+      </p>
     </div>
     <div class="image-half">
       <img src="${LIFESTYLE_IMG}" alt="" />
     </div>
   </section>
 
-  <!-- SLIDE 10: 뮤즈에게 좋은 점 -->
-  <section class="slide" data-index="9">
+  <!-- ====================================================== -->
+  <!-- SLIDE 12 · WHO YOU ARE                                   -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="11">
     <div class="slide-content">
-      <p class="eyebrow center-text">Benefits for Muses</p>
-      <h2 class="title-lg center-text">
-        지속할 수 있는 자리만<br/>
-        제안합니다.
-      </h2>
-
-      <div class="benefit-grid">
-        <div class="benefit-item">
-          <i class="far fa-gem"></i>
-          <h4>가치 있는 보상</h4>
-          <p>시간에 맞는 명확한 정산 기준</p>
-        </div>
-        <div class="benefit-item">
-          <i class="far fa-circle-check"></i>
-          <h4>선택의 자유</h4>
-          <p>원하는 자리만 수락, 페널티 없음</p>
-        </div>
-        <div class="benefit-item">
-          <i class="far fa-eye-slash"></i>
-          <h4>프라이버시 보장</h4>
-          <p>비공개 운영 · 외부 노출 차단</p>
-        </div>
-        <div class="benefit-item">
-          <i class="far fa-user-circle"></i>
-          <h4>검증된 호스트</h4>
-          <p>인증 · 검수 통과 호스트만</p>
-        </div>
-        <div class="benefit-item">
-          <i class="far fa-compass"></i>
-          <h4>결 있는 자리</h4>
-          <p>결이 맞는 자리만 큐레이션</p>
-        </div>
-        <div class="benefit-item">
-          <i class="far fa-handshake"></i>
-          <h4>운영팀 보호</h4>
-          <p>이슈 발생 시 즉시 개입</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 11: 이런 분에게 -->
-  <section class="slide" data-index="10">
-    <div class="slide-content">
-      <p class="eyebrow center-text">For You</p>
+      <p class="eyebrow center-text">If This Sounds Like You</p>
       <h2 class="title-lg center-text">
         이런 분과 함께합니다.
       </h2>
@@ -415,8 +591,70 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SLIDE 12: FAQ -->
-  <section class="slide" data-index="11">
+  <!-- ====================================================== -->
+  <!-- SLIDE 13 · BENEFITS                                      -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="12">
+    <div class="slide-content">
+      <p class="eyebrow center-text">Why Muses Choose VibeTime</p>
+      <h2 class="title-lg center-text">
+        이 자리에 머무를 이유.
+      </h2>
+
+      <div class="benefit-grid">
+        <div class="benefit-item">
+          <i class="far fa-gem"></i>
+          <h4>분명한 보상</h4>
+          <p>등급별 명확한 정산 기준</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-circle-check"></i>
+          <h4>선택의 자유</h4>
+          <p>원하는 자리만, 페널티 없이</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-eye-slash"></i>
+          <h4>프라이버시 보장</h4>
+          <p>비공개 운영 · 외부 노출 차단</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-user-circle"></i>
+          <h4>검증된 호스트</h4>
+          <p>인증·검수 통과 회원만</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-compass"></i>
+          <h4>결 있는 자리</h4>
+          <p>호스트·장소·분위기까지 큐레이션</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-handshake"></i>
+          <h4>운영팀 보호</h4>
+          <p>24시간 안전 라인 상시 가동</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-clock"></i>
+          <h4>유연한 페이스</h4>
+          <p>한 달에 한 번도, 매주도 자유</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-arrow-up-from-bracket"></i>
+          <h4>등급 성장</h4>
+          <p>활동에 따라 상위 등급 진입</p>
+        </div>
+        <div class="benefit-item">
+          <i class="far fa-comment-dots"></i>
+          <h4>단정한 환경</h4>
+          <p>유흥이 아닌, 결 있는 사교</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 14 · FAQ                                           -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="13">
     <div class="slide-content">
       <p class="eyebrow center-text">FAQ</p>
       <h2 class="title-lg center-text">
@@ -425,35 +663,83 @@ app.get('/', (c) => {
 
       <div class="faq-list">
         <details>
-          <summary>지원 자격이 어떻게 되나요?</summary>
-          <p>나이, 직업, 외형보다 분위기와 결을 봅니다. 모델, 인플루언서, 디자이너, 스타일리스트 등 자신만의 콘텐츠가 있다면 더 좋습니다. 만 20세 이상이면 누구나 지원 가능합니다.</p>
+          <summary>지원하면 모두 받아주나요?</summary>
+          <p>아니요. 모든 지원자는 운영팀 인터뷰와 검수를 거칩니다. 외모뿐 아니라 결, 매너, 대화의 흐름 등을 종합적으로 봅니다. 승인되신 분께만 웹앱 초대 링크가 발송됩니다.</p>
+        </details>
+        <details>
+          <summary>등급은 어떻게 정해지나요?</summary>
+          <p>승인 인터뷰 시 운영팀이 초기 등급(Select / Privé / Prestige / Maison)을 배정합니다. 이후 활동 이력, 호스트 평가, 매너 점수 등에 따라 등급이 상향될 수 있습니다. 하향은 비매너 누적 시에만 적용됩니다.</p>
         </details>
         <details>
           <summary>꼭 자주 활동해야 하나요?</summary>
-          <p>아니요. 한 달에 한 번이어도, 분기에 한 번이어도 괜찮습니다. 본인의 페이스로 원하는 자리만 선택할 수 있습니다.</p>
+          <p>아니요. 한 달에 한 번이어도, 분기에 한 번이어도 괜찮습니다. 활동 빈도가 등급에 페널티를 주지 않습니다. 본인의 페이스로 원하는 자리만 선택하시면 됩니다.</p>
         </details>
         <details>
-          <summary>호스트와 1:1로만 만나나요?</summary>
-          <p>아닙니다. 디너, 라운지, 파티, 비즈니스 소셜 등 자리 형태가 다양합니다. 매번 사전에 인원·형식이 안내되며 본인이 수락해야만 진행됩니다.</p>
+          <summary>제 신분이 외부에 노출되지 않나요?</summary>
+          <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다. 위반 시 즉시 영구 차단 및 법적 대응이 이뤄집니다.</p>
         </details>
         <details>
-          <summary>신분이 외부에 노출되지는 않나요?</summary>
-          <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다.</p>
+          <summary>거절하면 불이익이 있나요?</summary>
+          <p>전혀 없습니다. 모든 세션은 본인의 수락으로만 시작되며, 거절은 등급·매칭·노출 어디에도 영향을 주지 않습니다. 단 사전 수락 후 직전 취소가 반복되면 매너 점수에 반영됩니다.</p>
         </details>
         <details>
-          <summary>정산은 어떻게 되나요?</summary>
-          <p>세션 종료 후 영업일 기준 빠르게 정산됩니다. 사전 안내된 금액 외 별도 추가 부담은 없습니다.</p>
+          <summary>정산은 어떻게 받나요?</summary>
+          <p>세션 종료 후 영업일 기준 빠르게 정산됩니다. 사전 안내된 금액 외에 추가 부담은 없으며, 교통·이동 비용은 별도로 지원됩니다.</p>
         </details>
         <details>
           <summary>중간에 그만둘 수 있나요?</summary>
-          <p>물론입니다. 언제든 활동 중단을 요청하실 수 있고, 등록 정보 일체 삭제 요청도 가능합니다.</p>
+          <p>물론입니다. 언제든 활동 중단을 요청하실 수 있고, 등록 정보 일체 삭제도 가능합니다. VibeTime은 들어오는 것보다 나가는 것이 자유로운 구조입니다.</p>
+        </details>
+        <details>
+          <summary>유흥업과 무엇이 다른가요?</summary>
+          <p>VibeTime은 유흥이 아닙니다. 호스트와 뮤즈 모두 동등한 사교 참여자이며, 운영팀이 사전·사후 모두 개입합니다. 신체 접촉·강요·과음 분위기는 운영 정책에 따라 즉시 차단되며, 위반 호스트는 영구 차단됩니다.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 13: Trust -->
-  <section class="slide" data-index="12">
+  <!-- ====================================================== -->
+  <!-- SLIDE 15 · NUMBERS                                       -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="14">
+    <div class="slide-content">
+      <p class="eyebrow center-text">VibeTime in Numbers</p>
+      <h2 class="title-lg center-text">
+        조용하지만, 확실하게.
+      </h2>
+
+      <div class="numbers-grid">
+        <div class="number-item">
+          <div class="num-value">98<span>%</span></div>
+          <div class="num-label">뮤즈 재참여율</div>
+          <p>한 번 활동한 뮤즈가 다시 참여하는 비율</p>
+        </div>
+        <div class="number-item">
+          <div class="num-value">100<span>%</span></div>
+          <div class="num-label">사전 검수율</div>
+          <p>모든 세션이 운영팀의 사전 검수를 거칩니다</p>
+        </div>
+        <div class="number-item">
+          <div class="num-value">24<span>h</span></div>
+          <div class="num-label">안전 라인</div>
+          <p>운영팀 24시간 상시 대응</p>
+        </div>
+        <div class="number-item">
+          <div class="num-value">0<span></span></div>
+          <div class="num-label">정보 외부 유출</div>
+          <p>실명·연락처·사진 모두 비공개 처리</p>
+        </div>
+      </div>
+      <p class="footnote center-text">
+        * 운영 정책 기준 수치이며, 분기별로 갱신됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- SLIDE 16 · TRUST                                         -->
+  <!-- ====================================================== -->
+  <section class="slide" data-index="15">
     <div class="slide-content center">
       <p class="eyebrow">Our Promise</p>
       <h2 class="title-xl">
@@ -465,11 +751,22 @@ app.get('/', (c) => {
         VibeTime은 뮤즈의 시간과 결을<br/>
         가장 먼저 지킵니다.
       </p>
+      <div class="promise-tags">
+        <span>승인 기반</span>
+        <span class="dot"></span>
+        <span>실명 검수</span>
+        <span class="dot"></span>
+        <span>운영팀 보호</span>
+        <span class="dot"></span>
+        <span>비공개 운영</span>
+      </div>
     </div>
   </section>
 
-  <!-- SLIDE 14: CTA -->
-  <section class="slide slide-cta" data-index="13">
+  <!-- ====================================================== -->
+  <!-- SLIDE 17 · CTA                                           -->
+  <!-- ====================================================== -->
+  <section class="slide slide-cta" data-index="16">
     <div class="slide-bg">
       <img src="${HERO_IMG}" alt="" />
       <div class="bg-overlay bg-overlay-strong"></div>
@@ -477,18 +774,21 @@ app.get('/', (c) => {
     <div class="slide-content center">
       <p class="eyebrow">Apply Privately</p>
       <h2 class="display">
-        조용히, 시작해보세요.
+        조용히,<br/>
+        <em>시작해보세요.</em>
       </h2>
       <p class="lede">
         지원과 문의는 카카오톡으로만 받습니다.<br/>
-        24시간 내 비공개로 회신드립니다.
+        24시간 내 비공개로 회신드립니다.<br/>
+        승인되신 분께만 웹앱 초대 링크가 발송됩니다.
       </p>
       <a href="${KAKAO_URL}" target="_blank" rel="noopener" class="cta-btn">
         <i class="fas fa-comment"></i>
-        <span>카카오톡으로 문의하기</span>
+        <span>카카오톡으로 지원하기</span>
       </a>
       <p class="cta-sub">
-        모든 정보는 비공개로 관리됩니다.
+        모든 정보는 비공개로 관리되며,<br/>
+        지원했다는 사실 자체가 외부에 노출되지 않습니다.
       </p>
     </div>
   </section>
@@ -508,7 +808,7 @@ app.get('/', (c) => {
 
 <!-- 하단 힌트 -->
 <div class="hint" id="hint">
-  <span>← →</span> 키 또는 스와이프로 이동
+  <span>← →</span> 또는 스와이프로 이동
 </div>
 
 <script src="/static/app.js"></script>
