@@ -19,8 +19,9 @@
   const slideTotal = document.getElementById('slideTotal');
   const hint = document.getElementById('hint');
 
-  // 모바일 여부 — CSS 미디어 쿼리와 동일 기준 (768px)
-  const mql = window.matchMedia('(max-width: 768px)');
+  // 모바일 여부 — CSS 미디어 쿼리와 동일 기준
+  // (≤768px 또는 ≤900px + 터치 디바이스 — 갤럭시 폴드 펼친 상태 820px도 모바일로)
+  const mql = window.matchMedia('(max-width: 768px), (max-width: 900px) and (hover: none) and (pointer: coarse)');
   let isMobile = mql.matches;
 
   let current = 0;

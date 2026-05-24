@@ -1336,10 +1336,13 @@ html.print-mode .slide::after {
 }
 
 /* ============================================================
-   📱 MOBILE MODE — PPT를 세로 스크롤 long-form으로 자동 전환
-   (≤768px에서 활성, .print-mode일 때는 비활성)
+   📱 MOBILE MODE — PPT를 페이지 플립으로 자동 전환
+   (≤900px 또는 터치 디바이스에서 활성, .print-mode일 때는 비활성)
+   🔹 갤럭시 폴드 펼친 상태(약 820px)도 모바일로 잡기 위해 900px로 상향
+   🔹 노트북 등 마우스 사용자는 폭이 ≤900px여도 데스크탑 모드 유지 위해
+      (hover: none) 또는 폭 ≤768px 조건으로 좁힘
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 900px) and (hover: none) and (pointer: coarse) {
   /* ────────────────────────────────────────────────────────────
      📱 데스크탑처럼 한 화면에 한 슬라이드만 보임.
      CSS scroll-snap 안 씀. JS가 swipe/wheel을 직접 처리해서
@@ -1350,7 +1353,8 @@ html.print-mode .slide::after {
   html:not(.print-mode),
   html:not(.print-mode) body {
     overflow: hidden;
-    height: 100svh;
+    height: 100vh;             /* 폴백 */
+    height: 100svh;            /* 모던 브라우저 — small viewport (URL바 등 제외) */
     margin: 0;
     padding: 0;
     -webkit-text-size-adjust: 100%;
@@ -1362,6 +1366,7 @@ html.print-mode .slide::after {
     position: fixed;
     inset: 0;
     width: 100%;
+    height: 100vh;             /* 폴백 */
     height: 100svh;
     overflow: hidden;
   }
@@ -1373,6 +1378,7 @@ html.print-mode .slide::after {
     position: absolute;
     inset: 0;
     width: 100%;
+    height: 100vh;             /* 폴백 */
     height: 100svh;
     min-height: 0;
     display: block;            /* flex 해제 */
@@ -1390,11 +1396,13 @@ html.print-mode .slide::after {
   }
 
   /* slide-content가 실제 콘텐츠 박스가 되어 상/하 safe-zone 패딩을 가짐.
-     ⚠ flex 가운데 정렬은 콘텐츠가 길어질 때 위쪽이 잘림 — block + 패딩으로 처리. */
+     ⚠ flex 가운데 정렬은 콘텐츠가 길어질 때 위쪽이 잘림 — block + 패딩으로 처리.
+     폴드 펼친 상태(약 820px) 등 넓은 모바일에서는 max-width로 가독성 유지. */
   html:not(.print-mode) .slide .slide-content {
     display: block;
     width: 100%;
-    max-width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
     box-sizing: border-box;
     padding-top: calc(72px + env(safe-area-inset-top));
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
@@ -1516,20 +1524,28 @@ html.print-mode .slide::after {
   /* === split 레이아웃 === */
   .slide-content.split { grid-template-columns: 1fr; gap: 28px; }
 
-  /* === 이미지 좌/우 슬라이드 === */
+  /* === 이미지 좌/우 슬라이드 ===
+     모바일에선 항상 이미지를 위에, 텍스트를 아래로.
+     부모(.slide)가 display:block이라 여기선 명시적으로 flex 회복. */
   .slide-image-left, .slide-image-right {
+    display: flex !important;
     flex-direction: column !important;
     padding: 0 !important;
   }
   .slide-image-left .image-half,
   .slide-image-right .image-half {
     width: 100% !important;
+    height: 34vh !important;
     height: 34svh !important;
     margin-top: calc(60px + env(safe-area-inset-top)) !important;  /* top-bar 비킴 */
-    order: 0 !important;
+    order: 1 !important;       /* image를 항상 먼저 */
+  }
+  .slide-image-left .text-half,
+  .slide-image-right .text-half {
+    order: 2 !important;       /* text는 image 다음에 */
   }
   .text-half {
-    padding: 28px 22px calc(80px + env(safe-area-inset-bottom)) !important;  /* 하단 dots 비킴 */
+    padding: 28px 22px calc(80px + env(safe-area-inset-bottom)) !important;
     padding-left: max(22px, env(safe-area-inset-left)) !important;
     padding-right: max(22px, env(safe-area-inset-right)) !important;
     max-width: 100% !important;
@@ -1648,5 +1664,35 @@ html.print-mode .slide::after {
   .title-xl { font-size: 24px !important; }
   .numbers-grid { grid-template-columns: 1fr; }
   .cta-btn { padding: 16px 28px; font-size: 15px; }
-  html:not(.print-mode) .slide { padding-left: 18px; padding-right: 18px; }
+  html:not(.print-mode) .slide .slide-content {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
+/* 갤럭시 폴드 접은 상태 등 극단적으로 좁은 화면 (≤340px) */
+@media (max-width: 340px) {
+  .display    { font-size: 24px !important; line-height: 1.25 !important; }
+  .title-xl   { font-size: 21px !important; }
+  .title-lg   { font-size: 19px !important; }
+  .subtitle   { font-size: 13px !important; }
+  .lede       { font-size: 14px !important; line-height: 1.7 !important; }
+  .body-text  { font-size: 13.5px !important; line-height: 1.75 !important; }
+  .eyebrow    { font-size: 10px !important; letter-spacing: 0.22em !important; }
+  .numbers-grid { grid-template-columns: 1fr; }
+  .cta-btn { padding: 14px 22px; font-size: 14px; }
+  html:not(.print-mode) .slide .slide-content {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-top: calc(60px + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+  /* 상단 브랜드 영역도 줄임 */
+  html:not(.print-mode) .top-bar { padding: 10px 12px; }
+  html:not(.print-mode) .brand-mark { font-size: 14px !important; }
+  html:not(.print-mode) .brand-sub { font-size: 10.5px !important; }
+  html:not(.print-mode) .counter { font-size: 10.5px !important; }
+  /* 카드 패딩 더 줄임 */
+  .room-card, .tier-card, .pillar-card { padding: 20px 16px !important; }
+  .cap-diagram { padding: 16px 12px; margin: 24px auto 28px; }
 }
