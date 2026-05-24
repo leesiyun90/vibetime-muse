@@ -1367,15 +1367,16 @@ html.print-mode .slide::after {
     overflow-y: auto;
     display: block;
 
-    /* snap — proximity로 부드럽게 끌어당김.
-       긴 슬라이드(snap-fit 없음) 안에선 snap이 안 걸려 자유 스크롤 */
-    scroll-snap-type: y proximity;
+    /* mandatory — 모든 슬라이드 시작점에 강제 흡착.
+       긴 슬라이드는 JS가 내부에 viewport 간격 snap-anchor를 삽입해서
+       페이지 단위로 끊어 읽을 수 있게 함 */
+    scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
   }
 
-  /* 슬라이드 — 기본: 콘텐츠 양에 맞게 자라고, snap은 .snap-fit 클래스에만 부여 */
+  /* 슬라이드 — 콘텐츠 양에 맞게 자라고, 시작점이 snap-align: start */
   html:not(.print-mode) .slide {
     position: relative;
     inset: auto;
@@ -1391,14 +1392,19 @@ html.print-mode .slide::after {
     padding-right: max(22px, env(safe-area-inset-right));
     overflow: visible;
     scroll-margin-top: 0;
-    /* snap 기본 OFF — JS가 화면 크기 슬라이드에만 .snap-fit 부여 */
-    scroll-snap-align: none;
+    scroll-snap-align: start;
     scroll-snap-stop: normal;
   }
 
-  /* JS가 측정 후 화면(viewport)에 딱 맞는 슬라이드에만 부여 → 흡착
-     snap-stop: normal로 두어 빠른 스와이프 시 자연스럽게 통과 */
-  html:not(.print-mode) .slide.snap-fit {
+  /* JS가 긴 슬라이드 내부에 삽입하는 가상 페이지 anchor.
+     이게 있어야 긴 슬라이드 안에서도 page-by-page snap이 걸림 */
+  html:not(.print-mode) .snap-anchor {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
     scroll-snap-align: start;
     scroll-snap-stop: normal;
   }

@@ -197,27 +197,46 @@
   }
 
   // ==========================================================
-  // 모바일: 슬라이드 높이 측정 → 화면에 딱 맞는 슬라이드만 snap-fit 부여
-  //   - viewport보다 크지 않은 슬라이드 → snap 강제 정렬
-  //   - viewport보다 큰 슬라이드 → snap 해제 (자유 스크롤)
-  //   이걸 안 하면 긴 슬라이드의 아래쪽이 강제로 다음 슬라이드로 끌려감.
+  // 모바일: 긴 슬라이드(viewport보다 큰) 내부에 가상 snap anchor를 삽입.
+  //   슬라이드 시작점 + viewport·viewport·viewport... 간격으로 anchor 배치.
+  //   이렇게 하면 mandatory snap이 긴 슬라이드 안에서도 페이지 단위로 동작.
+  //   예) 1880px 슬라이드 + viewport 844px:
+  //       anchor 위치: 0(슬라이드 시작 자체) → 844 → 1688 (= 슬라이드 내부에 2개 anchor)
   // ==========================================================
-  function updateSnapFit() {
-    if (!isMobile) {
-      slides.forEach(s => s.classList.remove('snap-fit'));
-      return;
-    }
+  function clearSnapAnchors() {
+    document.querySelectorAll('.snap-anchor').forEach(a => a.remove());
+  }
+  function buildSnapAnchors() {
+    clearSnapAnchors();
+    if (!isMobile) return;
     const vh = window.innerHeight;
-    const tolerance = 4; // 픽셀 반올림 여유
-    slides.forEach(s => {
-      const h = s.getBoundingClientRect().height;
-      if (h <= vh + tolerance) {
-        s.classList.add('snap-fit');
-      } else {
-        s.classList.remove('snap-fit');
+    if (vh < 100) return;
+    slides.forEach(slide => {
+      // 슬라이드의 position이 relative여야 anchor가 안에 absolute로 배치됨
+      const cs = getComputedStyle(slide);
+      if (cs.position === 'static') slide.style.position = 'relative';
+      const h = slide.getBoundingClientRect().height;
+      if (h <= vh + 4) return; // 화면에 맞으면 슬라이드 자체가 anchor라 추가 불필요
+
+      // viewport 단위로 anchor 삽입.
+      // 마지막 anchor는 슬라이드 끝-viewport 위치로 보정해서
+      // "마지막 페이지가 화면을 꽉 채우면서" 멈추도록 한다.
+      let y = vh;
+      while (y + 50 < h) {
+        // 남은 영역이 1픽셀이라도 있으면 anchor를 넣되,
+        // 마지막 anchor는 (h - vh) 위치로 클램프해서 깔끔하게 끝 페이지 정렬
+        const remaining = h - y;
+        const top = remaining < vh ? (h - vh) : y;
+        const anchor = document.createElement('div');
+        anchor.className = 'snap-anchor';
+        anchor.style.top = Math.max(0, top) + 'px';
+        slide.appendChild(anchor);
+        if (remaining < vh) break; // 마지막 페이지 처리 끝
+        y += vh;
       }
     });
   }
+  function updateSnapFit() { buildSnapAnchors(); }
 
   // ==========================================================
   // 초기화
