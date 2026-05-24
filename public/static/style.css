@@ -1341,77 +1341,70 @@ html.print-mode .slide::after {
    ============================================================ */
 @media (max-width: 768px) {
   /* ────────────────────────────────────────────────────────────
-     ✅ scroller는 .deck 하나로 통일.
-     html/body는 viewport 그 자체로 두고 (스크롤 안 됨),
-     .deck 컨테이너에서 스크롤 + snap을 처리한다.
-     → 이중 scroller 문제 해결 + iOS Safari snap 안정성 ↑
+     📱 데스크탑처럼 한 화면에 한 슬라이드만 보임.
+     CSS scroll-snap 안 씀. JS가 swipe/wheel을 직접 처리해서
+     "한 번 swipe = 한 슬라이드" 페이징.
+     슬라이드 내부 콘텐츠가 화면보다 길면 그 안에서 자유 스크롤,
+     끝(top/bottom)에 닿으면 그제서야 다음/이전 슬라이드로.
      ──────────────────────────────────────────────────────────── */
-  html:not(.print-mode) {
-    overflow: hidden;
-    height: 100svh;
-    -webkit-text-size-adjust: 100%;
-  }
+  html:not(.print-mode),
   html:not(.print-mode) body {
     overflow: hidden;
     height: 100svh;
     margin: 0;
     padding: 0;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
   }
 
-  /* 진짜 스크롤 컨테이너 = .deck */
+  /* 데크 = 고정 viewport (스크롤 안 됨) */
   html:not(.print-mode) .deck {
-    position: relative;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    display: block;
-
-    /* mandatory — 모든 슬라이드 시작점에 강제 흡착.
-       긴 슬라이드는 JS가 내부에 viewport 간격 snap-anchor를 삽입해서
-       페이지 단위로 끊어 읽을 수 있게 함 */
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
+    overflow: hidden;
   }
 
-  /* 슬라이드 — 콘텐츠 양에 맞게 자라고, 시작점이 snap-align: start */
+  /* 슬라이드 — 절대 위치로 겹쳐 놓고 active만 보임.
+     슬라이드 내부에서 콘텐츠가 길면 그 안에서만 스크롤 */
   html:not(.print-mode) .slide {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    min-height: 100svh; /* 화면 채우되 */
-    height: auto;       /* 콘텐츠 크면 자라남 */
-    opacity: 1;
-    visibility: visible;
-    transform: none !important;
-    transition: none;
+    height: 100svh;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    transform: translateY(0);
     padding: 88px 22px 88px;
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
-    overflow: visible;
-    scroll-margin-top: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
-
-  /* JS가 긴 슬라이드 내부에 삽입하는 가상 페이지 anchor.
-     이게 있어야 긴 슬라이드 안에서도 page-by-page snap이 걸림 */
-  html:not(.print-mode) .snap-anchor {
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
+  html:not(.print-mode) .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    z-index: 2;
+  }
+  html:not(.print-mode) .slide.exit-up {
+    transform: translateY(-30px);
     opacity: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
+    z-index: 1;
+  }
+  html:not(.print-mode) .slide.exit-down {
+    transform: translateY(30px);
+    opacity: 0;
+    z-index: 1;
   }
 
   /* 첫 슬라이드는 위 여백 줄여 hero 답게 */
   html:not(.print-mode) .slide.slide-hero {
-    min-height: 100svh;
     padding-top: 108px;
     padding-bottom: 64px;
   }
