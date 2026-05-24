@@ -708,6 +708,63 @@ strong { font-weight: 500; color: var(--ink); }
 .comp-foot i { color: var(--accent); }
 
 /* ============================================================
+   PILLAR GRID (slide 8 — compensation value)
+   ============================================================ */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 48px 0 24px;
+  text-align: left;
+}
+.pillar-card {
+  padding: 40px 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: all 0.4s var(--ease);
+  position: relative;
+}
+.pillar-card:hover {
+  border-color: var(--accent-soft);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -20px rgba(156,126,74,0.2);
+}
+.pillar-card.pillar-featured {
+  background: linear-gradient(180deg, #fff 0%, var(--bg-warm) 100%);
+  border-color: var(--accent-soft);
+  transform: scale(1.03);
+}
+.pillar-card.pillar-featured:hover { transform: scale(1.03) translateY(-4px); }
+.pillar-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--bg-warm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+.pillar-card.pillar-featured .pillar-icon {
+  background: var(--accent);
+  color: #fff;
+}
+.pillar-card h4 {
+  font-family: var(--serif-kr);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.pillar-card p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+.pillar-card p strong { color: var(--accent-deep); font-weight: 500; }
+
+/* ============================================================
    IMAGE LEFT/RIGHT
    ============================================================ */
 .slide-image-left, .slide-image-right {
@@ -1133,6 +1190,9 @@ strong { font-weight: 500; color: var(--ink); }
   }
   .benefit-grid { grid-template-columns: repeat(2, 1fr); }
   .for-you-list { grid-template-columns: 1fr; }
+  .pillar-grid { grid-template-columns: 1fr; gap: 14px; }
+  .pillar-card.pillar-featured { transform: none; }
+  .pillar-card.pillar-featured:hover { transform: translateY(-4px); }
   .match-flow { grid-template-columns: 1fr; gap: 16px; }
   .match-divider { transform: rotate(90deg); }
   .slide-image-left, .slide-image-right { flex-direction: column; }

@@ -400,8 +400,8 @@ app.get('/', (c) => {
         <div class="app-step">
           <span class="app-num">04</span>
           <div>
-            <strong>자유로운 활동</strong>
-            <p>제안을 받아보고, 원하는 자리만 수락합니다.</p>
+            <strong>자유로운 활동 &amp; 최대 익일 정산</strong>
+            <p>제안을 받고 원하는 자리만 수락하세요. 정산은 최대 익일까지 완료됩니다.</p>
           </div>
         </div>
       </div>
@@ -409,59 +409,54 @@ app.get('/', (c) => {
   </section>
 
   <!-- ====================================================== -->
-  <!-- SLIDE 8 · COMPENSATION                                   -->
+  <!-- SLIDE 8 · COMPENSATION (가치 메시지)                     -->
   <!-- ====================================================== -->
   <section class="slide" data-index="7">
-    <div class="slide-content">
-      <p class="eyebrow center-text">Compensation</p>
-      <h2 class="title-lg center-text">
-        시간에 대한, 분명한 보상.
+    <div class="slide-content center">
+      <p class="eyebrow">Fair · Transparent · Fast</p>
+      <h2 class="title-xl">
+        시간에 대한,<br/>
+        <em>분명한 보상.</em>
       </h2>
-      <p class="subtitle center-text">
-        등급과 세션 형태에 따라 보상 레인지가 명확히 정해져 있습니다.<br/>
-        모든 금액은 세션 시작 전 합의되며, 사후 변경되지 않습니다.
+      <p class="lede">
+        모든 세션은 사전 합의된 금액으로 시작되며,<br/>
+        사후 변경되지 않습니다.<br/>
+        구체적인 보상은 등급 배정 시 1:1로 안내드립니다.
       </p>
 
-      <div class="comp-table">
-        <div class="comp-row comp-head">
-          <div>등급</div>
-          <div>기본 세션</div>
-          <div>프라이빗 / 테마</div>
-          <div>특별 자리</div>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="far fa-handshake"></i></div>
+          <h4>사전 합의</h4>
+          <p>
+            자리를 수락하기 전,<br/>
+            호스트 · 장소 · 분위기 · 보상이<br/>
+            모두 안내됩니다.
+          </p>
         </div>
-        <div class="comp-row">
-          <div class="comp-tier-cell"><span class="tname">Select</span><span class="ksub">셀렉트</span></div>
-          <div>₩ 30 – 50<span class="man">만</span></div>
-          <div>—</div>
-          <div>—</div>
+        <div class="pillar-card pillar-featured">
+          <div class="pillar-icon"><i class="far fa-clock"></i></div>
+          <h4>최대 익일 정산</h4>
+          <p>
+            세션 종료 후<br/>
+            <strong>최대 익일</strong>까지<br/>
+            정산이 완료됩니다.
+          </p>
         </div>
-        <div class="comp-row">
-          <div class="comp-tier-cell"><span class="tname">Privé</span><span class="ksub">프리베</span></div>
-          <div>₩ 50 – 80<span class="man">만</span></div>
-          <div>₩ 80 – 120<span class="man">만</span></div>
-          <div>—</div>
-        </div>
-        <div class="comp-row featured-row">
-          <div class="comp-tier-cell"><span class="tname">Prestige</span><span class="ksub">프레스티지</span></div>
-          <div>₩ 80 – 120<span class="man">만</span></div>
-          <div>₩ 120 – 200<span class="man">만</span></div>
-          <div>₩ 200<span class="man">만 +</span></div>
-        </div>
-        <div class="comp-row">
-          <div class="comp-tier-cell"><span class="tname">Maison</span><span class="ksub">메종</span></div>
-          <div>—</div>
-          <div>₩ 200 – 400<span class="man">만</span></div>
-          <div>별도 협의</div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fas fa-car-side"></i></div>
+          <h4>별도 지원</h4>
+          <p>
+            이동 · 교통 · 케어 비용은<br/>
+            보상과 별도로<br/>
+            지원됩니다.
+          </p>
         </div>
       </div>
 
-      <div class="comp-foot">
-        <span><i class="fas fa-clock"></i> 세션 기준 2–4시간</span>
-        <span><i class="fas fa-car-side"></i> 교통·이동 별도 지원</span>
-        <span><i class="fas fa-circle-check"></i> 영업일 내 정산</span>
-      </div>
       <p class="footnote center-text">
-        * 상기 금액은 일반 운영 기준 가이드라인이며, 세션별 상세 조건은 사전 안내됩니다.
+        구체 금액은 등급별·세션별로 다르며,<br/>
+        승인 인터뷰 단계에서 직접 안내드립니다.
       </p>
     </div>
   </section>
@@ -684,7 +679,7 @@ app.get('/', (c) => {
         </details>
         <details>
           <summary>정산은 어떻게 받나요?</summary>
-          <p>세션 종료 후 영업일 기준 빠르게 정산됩니다. 사전 안내된 금액 외에 추가 부담은 없으며, 교통·이동 비용은 별도로 지원됩니다.</p>
+          <p>세션 종료 후 <strong>최대 익일</strong>까지 정산이 완료됩니다. 사전 안내된 금액 외에 추가 부담은 없으며, 교통·이동 비용은 별도로 지원됩니다.</p>
         </details>
         <details>
           <summary>중간에 그만둘 수 있나요?</summary>
