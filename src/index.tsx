@@ -6,6 +6,36 @@ const HERO_IMG = '/static/images/hero.jpg'
 const MUSE_IMG = '/static/images/muse.jpg'
 const LIFESTYLE_IMG = '/static/images/lifestyle.jpg'
 
+// 데스크탑/모바일 최적화 변형 (WebP)
+const HERO_WEBP = '/static/images/hero.webp'
+const MUSE_WEBP = '/static/images/muse.webp'
+const LIFESTYLE_WEBP = '/static/images/lifestyle.webp'
+const HERO_MOBILE_WEBP = '/static/images/hero-mobile.webp'
+const MUSE_MOBILE_WEBP = '/static/images/muse-mobile.webp'
+const LIFESTYLE_MOBILE_WEBP = '/static/images/lifestyle-mobile.webp'
+const HERO_MOBILE_JPG = '/static/images/hero-mobile.jpg'
+const MUSE_MOBILE_JPG = '/static/images/muse-mobile.jpg'
+const LIFESTYLE_MOBILE_JPG = '/static/images/lifestyle-mobile.jpg'
+
+// 모바일용 <picture> 헬퍼 — WebP 우선, 미지원 시 작은 JPG fallback.
+// hero에는 priority=true 권장 (LCP 이미지)
+function mPicture(opts: {
+  webp: string;
+  jpg: string;
+  alt?: string;
+  priority?: boolean;
+  className?: string;
+}): string {
+  const { webp, jpg, alt = '', priority = false, className = '' } = opts;
+  const loading = priority ? 'eager' : 'lazy';
+  const fetchPriority = priority ? 'high' : 'auto';
+  const cls = className ? ` class="${className}"` : '';
+  return `<picture>
+    <source srcset="${webp}" type="image/webp" />
+    <img src="${jpg}" alt="${alt}" loading="${loading}" decoding="async" fetchpriority="${fetchPriority}"${cls} />
+  </picture>`;
+}
+
 // 외부 연결 (실제 운영 시 교체)
 const APPLY_FORM_URL = 'https://forms.gle/1mLhjYebTYPKAUdr7' // 인터뷰 신청 구글폼
 
@@ -30,9 +60,11 @@ function renderMobile(): string {
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- LCP 이미지(hero) 최우선 로드 — WebP 우선, 미지원 시 imagesrcset 무시되고 href만 사용 -->
+<link rel="preload" as="image" href="${HERO_MOBILE_JPG}" imagesrcset="${HERO_MOBILE_WEBP}" type="image/webp" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
-<link href="/static/mobile.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<link href="/static/mobile.css?v=3" rel="stylesheet" />
 </head>
 <body>
 
@@ -53,7 +85,7 @@ function renderMobile(): string {
 <!-- ============================================================ -->
 <section class="m-hero">
   <div class="m-hero-bg">
-    <img src="${HERO_IMG}" alt="" />
+    ${mPicture({ webp: HERO_MOBILE_WEBP, jpg: HERO_MOBILE_JPG, priority: true })}
   </div>
   <div class="m-hero-inner">
     <p class="m-eyebrow">By Invitation · For Muses Only</p>
@@ -291,7 +323,7 @@ function renderMobile(): string {
   <p class="m-eyebrow">Approval-Based Web App</p>
   <h2 class="m-title">승인된 사람만 들어올 수 있습니다.</h2>
   <div class="m-image-banner">
-    <img src="${MUSE_IMG}" alt="" />
+    ${mPicture({ webp: MUSE_MOBILE_WEBP, jpg: MUSE_MOBILE_JPG })}
   </div>
   <p class="m-body">
     VibeTime은 누구나 다운로드해서 쓰는<br/>
@@ -415,7 +447,7 @@ function renderMobile(): string {
   <p class="m-eyebrow">Safety &amp; Privacy</p>
   <h2 class="m-title">조용히, 그리고 안전하게.</h2>
   <div class="m-image-banner">
-    <img src="${LIFESTYLE_IMG}" alt="" />
+    ${mPicture({ webp: LIFESTYLE_MOBILE_WEBP, jpg: LIFESTYLE_MOBILE_JPG })}
   </div>
   <p class="m-body">
     뮤즈의 프로필은 승인된 호스트에게만<br/>
@@ -588,7 +620,7 @@ function renderMobile(): string {
 <!-- ============================================================ -->
 <section class="m-cta">
   <div class="m-cta-bg">
-    <img src="${HERO_IMG}" alt="" />
+    ${mPicture({ webp: HERO_MOBILE_WEBP, jpg: HERO_MOBILE_JPG })}
   </div>
   <div class="m-cta-inner">
     <p class="m-eyebrow">Apply for Interview</p>
@@ -618,7 +650,7 @@ function renderMobile(): string {
   <p>VibeTime · Muse — By Invitation Only</p>
 </footer>
 
-<script src="/static/mobile.js"></script>
+<script src="/static/mobile.js?v=3" defer></script>
 </body>
 </html>`
 }
@@ -678,7 +710,7 @@ app.get('/', (c) => {
   <!-- ====================================================== -->
   <section class="slide slide-hero" data-index="0">
     <div class="slide-bg">
-      <img src="${HERO_IMG}" alt="" />
+      <picture><source srcset="${HERO_WEBP}" type="image/webp" /><img src="${HERO_IMG}" alt="" decoding="async" fetchpriority="high" /></picture>
       <div class="bg-overlay"></div>
     </div>
     <div class="slide-content center reveal">
@@ -984,7 +1016,7 @@ app.get('/', (c) => {
   <!-- ====================================================== -->
   <section class="slide slide-image-left" data-index="6">
     <div class="image-half">
-      <img src="${MUSE_IMG}" alt="" />
+      <picture><source srcset="${MUSE_WEBP}" type="image/webp" /><img src="${MUSE_IMG}" alt="" loading="lazy" decoding="async" /></picture>
     </div>
     <div class="text-half">
       <p class="eyebrow">Approval-Based Web App</p>
@@ -1169,7 +1201,7 @@ app.get('/', (c) => {
       </p>
     </div>
     <div class="image-half">
-      <img src="${LIFESTYLE_IMG}" alt="" />
+      <picture><source srcset="${LIFESTYLE_WEBP}" type="image/webp" /><img src="${LIFESTYLE_IMG}" alt="" loading="lazy" decoding="async" /></picture>
     </div>
   </section>
 
@@ -1388,7 +1420,7 @@ app.get('/', (c) => {
   <!-- ====================================================== -->
   <section class="slide slide-cta" data-index="16">
     <div class="slide-bg">
-      <img src="${HERO_IMG}" alt="" />
+      <picture><source srcset="${HERO_WEBP}" type="image/webp" /><img src="${HERO_IMG}" alt="" loading="lazy" decoding="async" /></picture>
       <div class="bg-overlay bg-overlay-strong"></div>
     </div>
     <div class="slide-content center">
