@@ -10,6 +10,13 @@ html {
   /* 앵커 점프 등 프로그램 스크롤은 부드럽게.
      사용자 손가락 스크롤은 OS가 알아서 처리하므로 자연스러움 유지. */
   scroll-behavior: smooth;
+  /* 스크롤 체이닝/오버스크롤 정상 동작 — 부모 컨테이너로 전파 */
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  /* body 자체에 스크롤. 어떤 자식도 스크롤 가로채지 못하게 */
+  overscroll-behavior-y: auto;
 }
 
 :root {
@@ -48,12 +55,12 @@ strong { font-weight: 500; color: var(--ink); }
    상단바
    ============================================================ */
 .m-topbar {
-  position: sticky;
-  top: 0;
+  /* sticky 대신 일반 흐름 + 스크롤 시 JS로 sticky 토글.
+     Samsung Internet / 갤럭시 폴드에서 sticky + backdrop-filter 조합이
+     상단 스크롤을 가로채는 이슈가 있어 기본은 static. */
+  position: relative;
   z-index: 100;
-  background: rgba(250, 248, 244, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   padding: 14px 18px;
   padding-top: max(14px, env(safe-area-inset-top));
@@ -62,6 +69,14 @@ strong { font-weight: 500; color: var(--ink); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+/* 스크롤이 시작되면 JS가 .m-topbar-stuck를 부여 → sticky 변환 */
+.m-topbar.m-topbar-stuck {
+  position: sticky;
+  top: 0;
+  background: rgba(250, 248, 244, 0.96);
+  /* backdrop-filter는 모바일에서 성능/스크롤 문제 잦아서 제거.
+     반투명 배경만 사용. */
 }
 .m-brand {
   font-family: var(--serif-en);
@@ -210,11 +225,13 @@ strong { font-weight: 500; color: var(--ink); }
    ============================================================ */
 .m-hero {
   position: relative;
-  min-height: 88vh;
-  padding: 80px 22px 60px;
+  /* 콘텐츠 기반 높이 + 화면의 일정 비율 보장.
+     너무 크면 첫 스크롤 어색하고, 폴드 닫힘에선 콘텐츠 위협 */
+  min-height: 78vh;
+  padding: 64px 22px 56px;
   padding-left: max(22px, env(safe-area-inset-left));
   padding-right: max(22px, env(safe-area-inset-right));
-  padding-top: calc(80px + env(safe-area-inset-top));
+  padding-top: calc(56px + env(safe-area-inset-top));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -958,35 +975,31 @@ strong { font-weight: 500; color: var(--ink); }
 }
 
 /* ============================================================
-   Reveal 애니메이션 — 섹션이 뷰포트에 들어오면 페이드인+슬라이드업
+   Reveal 애니메이션 — 섹션이 뷰포트에 들어오면 페이드인
+   주의: 섹션 자체에 transform을 걸면 sticky 자식/스크롤 동작이 깨질 수 있어
+   섹션 컨테이너는 opacity만, 내부 콘텐츠에만 translateY 사용.
    ============================================================ */
 .m-reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.7s ease-out;
+  will-change: opacity;
 }
-.m-reveal.m-in {
-  opacity: 1;
-  transform: translateY(0);
-}
+.m-reveal.m-in { opacity: 1; }
 
-/* 섹션 내부 자식들도 살짝 시차(stagger)로 들어옴 */
+/* 섹션 내부 자식들이 살짝 시차로 들어옴 */
 .m-reveal.m-in > * {
-  animation: m-fadein-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: m-fadein-up 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-.m-reveal.m-in > *:nth-child(1) { animation-delay: 0.05s; }
-.m-reveal.m-in > *:nth-child(2) { animation-delay: 0.12s; }
-.m-reveal.m-in > *:nth-child(3) { animation-delay: 0.19s; }
-.m-reveal.m-in > *:nth-child(4) { animation-delay: 0.26s; }
-.m-reveal.m-in > *:nth-child(5) { animation-delay: 0.33s; }
-.m-reveal.m-in > *:nth-child(6) { animation-delay: 0.40s; }
-.m-reveal.m-in > *:nth-child(n+7) { animation-delay: 0.45s; }
+.m-reveal.m-in > *:nth-child(1) { animation-delay: 0.02s; }
+.m-reveal.m-in > *:nth-child(2) { animation-delay: 0.09s; }
+.m-reveal.m-in > *:nth-child(3) { animation-delay: 0.16s; }
+.m-reveal.m-in > *:nth-child(4) { animation-delay: 0.22s; }
+.m-reveal.m-in > *:nth-child(5) { animation-delay: 0.28s; }
+.m-reveal.m-in > *:nth-child(6) { animation-delay: 0.34s; }
+.m-reveal.m-in > *:nth-child(n+7) { animation-delay: 0.38s; }
 
 @keyframes m-fadein-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 

@@ -3,7 +3,28 @@
 
 (function () {
   // ============================================================
-  // 섹션 reveal — 뷰포트에 들어오면 페이드인+슬라이드업
+  // 상단바 sticky 토글 — 처음엔 일반 흐름, 스크롤 시작하면 sticky
+  // (Samsung Internet / 폴드에서 항상 sticky면 상단 스크롤이 막히는 이슈 회피)
+  // ============================================================
+  const topbar = document.querySelector('.m-topbar');
+  if (topbar) {
+    let ticking = false;
+    const updateTopbar = () => {
+      const stuck = window.scrollY > 12;
+      topbar.classList.toggle('m-topbar-stuck', stuck);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateTopbar);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateTopbar();
+  }
+
+  // ============================================================
+  // 섹션 reveal — 뷰포트에 들어오면 페이드인
   // 모든 .m-section, .m-hero, .m-cta에 자동으로 .m-reveal 부여
   // ============================================================
   const revealEls = document.querySelectorAll('.m-section, .m-hero, .m-cta, .m-footer');

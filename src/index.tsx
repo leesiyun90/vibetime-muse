@@ -17,9 +17,9 @@ const HERO_MOBILE_JPG = '/static/images/hero-mobile.jpg'
 const MUSE_MOBILE_JPG = '/static/images/muse-mobile.jpg'
 const LIFESTYLE_MOBILE_JPG = '/static/images/lifestyle-mobile.jpg'
 
-// 모바일용 <picture> 헬퍼 — WebP 우선, 미지원 시 작은 JPG fallback.
-// hero에는 priority=true 권장 (LCP 이미지)
-function mPicture(opts: {
+// <picture> 헬퍼 — WebP 우선, 미지원 시 JPG fallback.
+// priority=true → eager + fetchpriority=high (LCP 이미지용)
+function picture(opts: {
   webp: string;
   jpg: string;
   alt?: string;
@@ -28,12 +28,42 @@ function mPicture(opts: {
 }): string {
   const { webp, jpg, alt = '', priority = false, className = '' } = opts;
   const loading = priority ? 'eager' : 'lazy';
-  const fetchPriority = priority ? 'high' : 'auto';
+  const fp = priority ? 'high' : 'auto';
   const cls = className ? ` class="${className}"` : '';
-  return `<picture>
-    <source srcset="${webp}" type="image/webp" />
-    <img src="${jpg}" alt="${alt}" loading="${loading}" decoding="async" fetchpriority="${fetchPriority}"${cls} />
-  </picture>`;
+  return `<picture><source srcset="${webp}" type="image/webp" /><img src="${jpg}" alt="${alt}" loading="${loading}" decoding="async" fetchpriority="${fp}"${cls} /></picture>`;
+}
+// 모바일 호환용 alias (기존 mPicture 호출 자리 유지)
+const mPicture = picture;
+
+// 공통 <head> 빌더 — 모바일/데스크탑이 공유하는 메타/폰트/리소스 힌트
+// variant: 'mobile' → mobile.css + 모바일 hero preload
+//          'desktop' → style.css + 데스크탑 hero preload
+function renderHead(variant: 'mobile' | 'desktop'): string {
+  const isMobile = variant === 'mobile';
+  const cssHref = isMobile ? '/static/mobile.css?v=4' : '/static/style.css?v=4';
+  const heroJpg = isMobile ? HERO_MOBILE_JPG : HERO_IMG;
+  const heroWebp = isMobile ? HERO_MOBILE_WEBP : HERO_WEBP;
+  // 모바일은 폰트 weight 더 적게 — 다운로드 최소화
+  const fontUrl = isMobile
+    ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+KR:wght@300;400&family=Inter:wght@300;400;500&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Inter:wght@300;400;500&display=swap';
+  const viewport = isMobile
+    ? 'width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover'
+    : 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+  return `<meta charset="UTF-8" />
+<meta name="viewport" content="${viewport}" />
+<meta name="theme-color" content="#faf8f4" />
+<title>VibeTime · Muse</title>
+<meta name="description" content="좋은 사람들과, 정당한 보상으로, 조용하고 안전하게. VibeTime Muse." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="image" href="${heroJpg}" imagesrcset="${heroWebp}" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="style" href="${fontUrl}" />
+<link href="${fontUrl}" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" /></noscript>
+<link href="${cssHref}" rel="stylesheet" />`;
 }
 
 // 외부 연결 (실제 운영 시 교체)
@@ -52,19 +82,7 @@ function renderMobile(): string {
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-<meta name="theme-color" content="#faf8f4" />
-<title>VibeTime · Muse</title>
-<meta name="description" content="좋은 사람들과, 정당한 보상으로, 조용하고 안전하게. VibeTime Muse." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- LCP 이미지(hero) 최우선 로드 — WebP 우선, 미지원 시 imagesrcset 무시되고 href만 사용 -->
-<link rel="preload" as="image" href="${HERO_MOBILE_JPG}" imagesrcset="${HERO_MOBILE_WEBP}" type="image/webp" fetchpriority="high" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
-<link href="/static/mobile.css?v=3" rel="stylesheet" />
+${renderHead('mobile')}
 </head>
 <body>
 
@@ -669,17 +687,7 @@ app.get('/', (c) => {
   return c.html(`<!DOCTYPE html>
 <html lang="ko" class="${isPrint ? 'print-mode' : ''}">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#faf8f4" />
-<title>VibeTime · Muse</title>
-<meta name="description" content="좋은 사람들과, 정당한 보상으로, 조용하고 안전하게. VibeTime Muse." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf8f4'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-style='italic' text-anchor='middle' fill='%239c7e4a'%3EV%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
-<link href="/static/style.css" rel="stylesheet" />
+${renderHead('desktop')}
 </head>
 <body>
 
@@ -1463,7 +1471,7 @@ app.get('/', (c) => {
   <span>← →</span> 또는 스와이프로 이동
 </div>
 
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=4" defer></script>
 </body>
 </html>`)
 })
