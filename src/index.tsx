@@ -146,7 +146,7 @@ ${renderHead('mobile')}
       <span class="m-problem-text">번거롭고, 거절하기 어렵습니다</span>
     </div>
     <div class="m-problem-item">
-      <span class="m-problem-label">유흥 알바</span>
+      <span class="m-problem-label">단순 사교 알바</span>
       <span class="m-problem-text">결도, 안전도, 자존감도 지키기 어렵습니다</span>
     </div>
     <div class="m-problem-item">
@@ -431,7 +431,7 @@ ${renderHead('mobile')}
     <span><i class="fas fa-id-card"></i> 실명 인증</span>
     <span><i class="fas fa-magnifying-glass"></i> 사전 검수</span>
     <span><i class="fas fa-star-half-stroke"></i> 매너 이력 관리</span>
-    <span><i class="fas fa-ban"></i> 비매너 영구 차단</span>
+    <span><i class="fas fa-shield-halved"></i> 매너 위반 시 제한</span>
   </div>
 </section>
 
@@ -477,7 +477,7 @@ ${renderHead('mobile')}
     <li>24시간 운영팀 안전 라인</li>
     <li>이상 상황 발생 시 즉시 회수</li>
     <li>SNS · 사진 무단 공유 금지 약정</li>
-    <li>비매너 호스트 영구 차단 정책</li>
+    <li>매너 위반 호스트 즉시 제한 정책</li>
   </ul>
   <p class="m-footnote">VibeTime은 뮤즈의 안전을 첫 번째 기준으로 운영됩니다.</p>
 </section>
@@ -495,7 +495,7 @@ ${renderHead('mobile')}
     </div>
     <div class="m-foryou-item">
       <span class="m-foryou-num">02</span>
-      <p>유흥적 분위기보다 정제된 자리를 선호하는 분</p>
+      <p>과한 분위기보다 정제된 자리를 선호하는 분</p>
     </div>
     <div class="m-foryou-item">
       <span class="m-foryou-num">03</span>
@@ -548,7 +548,7 @@ ${renderHead('mobile')}
     </details>
     <details>
       <summary>등급은 어떻게 정해지나요?</summary>
-      <p>승인 인터뷰 시 운영팀이 초기 등급(Select / Privé / Prestige / Maison)을 배정합니다. 이후 활동 이력, 호스트 평가, 매너 점수 등에 따라 등급이 상향될 수 있습니다. 하향은 비매너 누적 시에만 적용됩니다.</p>
+      <p>승인 인터뷰 시 운영팀이 초기 등급(Select / Privé / Prestige / Maison)을 배정합니다. 이후 활동 이력, 호스트 평가, 매너 점수 등에 따라 등급이 상향될 수 있습니다. 하향은 매너 위반 누적 시에만 적용됩니다.</p>
     </details>
     <details>
       <summary>꼭 자주 활동해야 하나요?</summary>
@@ -556,7 +556,7 @@ ${renderHead('mobile')}
     </details>
     <details>
       <summary>제 신분이 외부에 노출되지 않나요?</summary>
-      <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다. 위반 시 즉시 영구 차단 및 법적 대응이 이뤄집니다.</p>
+      <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다. 위반 시 즉시 운영 제한 및 필요시 법적 절차를 진행합니다.</p>
     </details>
     <details>
       <summary>거절하면 불이익이 있나요?</summary>
@@ -571,8 +571,8 @@ ${renderHead('mobile')}
       <p>물론입니다. 언제든 활동 중단을 요청하실 수 있고, 등록 정보 일체 삭제도 가능합니다. VibeTime은 들어오는 것보다 나가는 것이 자유로운 구조입니다.</p>
     </details>
     <details>
-      <summary>유흥업과 무엇이 다른가요?</summary>
-      <p>VibeTime은 유흥이 아닙니다. 호스트와 뮤즈 모두 동등한 사교 참여자이며, 운영팀이 사전·사후 모두 개입합니다. 신체 접촉·강요·과음 분위기는 운영 정책에 따라 즉시 차단되며, 위반 호스트는 영구 차단됩니다.</p>
+      <summary>기존 사교 서비스와 무엇이 다른가요?</summary>
+      <p>VibeTime은 단순한 만남 서비스가 아닙니다. 호스트와 뮤즈 모두 동등한 사교 참여자이며, 운영팀이 사전·사후 모두 개입합니다. 부적절한 요구나 무례한 행동은 운영 정책에 따라 즉시 제한되며, 매너 위반 호스트는 영구 제한됩니다.</p>
     </details>
   </div>
 </section>
@@ -763,7 +763,7 @@ ${renderHead('desktop')}
           <span class="problem-text">번거롭고, 거절하기 어렵습니다</span>
         </div>
         <div class="problem-item">
-          <span class="problem-label">유흥 알바</span>
+          <span class="problem-label">단순 사교 알바</span>
           <span class="problem-text">결도, 안전도, 자존감도 지키기 어렵습니다</span>
         </div>
         <div class="problem-item">
@@ -1150,7 +1150,7 @@ ${renderHead('desktop')}
         <span><i class="fas fa-id-card"></i> 실명 인증</span>
         <span><i class="fas fa-magnifying-glass"></i> 사전 검수</span>
         <span><i class="fas fa-star-half-stroke"></i> 매너 이력 관리</span>
-        <span><i class="fas fa-ban"></i> 비매너 영구 차단</span>
+        <span><i class="fas fa-shield-halved"></i> 매너 위반 시 제한</span>
       </div>
     </div>
   </section>
@@ -1202,7 +1202,7 @@ ${renderHead('desktop')}
         <li>24시간 운영팀 안전 라인</li>
         <li>이상 상황 발생 시 즉시 회수</li>
         <li>SNS · 사진 무단 공유 금지 약정</li>
-        <li>비매너 호스트 영구 차단 정책</li>
+        <li>매너 위반 호스트 즉시 제한 정책</li>
       </ul>
       <p class="footnote">
         VibeTime은 뮤즈의 안전을 첫 번째 기준으로 운영됩니다.
@@ -1229,7 +1229,7 @@ ${renderHead('desktop')}
         </div>
         <div class="for-you-item">
           <span class="num">02</span>
-          <p>유흥적 분위기보다 정제된 자리를 선호하는 분</p>
+          <p>과한 분위기보다 정제된 자리를 선호하는 분</p>
         </div>
         <div class="for-you-item">
           <span class="num">03</span>
@@ -1305,7 +1305,7 @@ ${renderHead('desktop')}
         <div class="benefit-item">
           <i class="far fa-comment-dots"></i>
           <h4>단정한 환경</h4>
-          <p>유흥이 아닌, 결 있는 사교</p>
+          <p>격이 있는, 결 있는 사교</p>
         </div>
       </div>
     </div>
@@ -1328,7 +1328,7 @@ ${renderHead('desktop')}
         </details>
         <details>
           <summary>등급은 어떻게 정해지나요?</summary>
-          <p>승인 인터뷰 시 운영팀이 초기 등급(Select / Privé / Prestige / Maison)을 배정합니다. 이후 활동 이력, 호스트 평가, 매너 점수 등에 따라 등급이 상향될 수 있습니다. 하향은 비매너 누적 시에만 적용됩니다.</p>
+          <p>승인 인터뷰 시 운영팀이 초기 등급(Select / Privé / Prestige / Maison)을 배정합니다. 이후 활동 이력, 호스트 평가, 매너 점수 등에 따라 등급이 상향될 수 있습니다. 하향은 매너 위반 누적 시에만 적용됩니다.</p>
         </details>
         <details>
           <summary>꼭 자주 활동해야 하나요?</summary>
@@ -1336,7 +1336,7 @@ ${renderHead('desktop')}
         </details>
         <details>
           <summary>제 신분이 외부에 노출되지 않나요?</summary>
-          <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다. 위반 시 즉시 영구 차단 및 법적 대응이 이뤄집니다.</p>
+          <p>실명·연락처는 호스트에게도 공개되지 않습니다. 운영팀을 통해 안내되며, 모든 호스트는 SNS·사진 무단 공유 금지 약정에 동의합니다. 위반 시 즉시 운영 제한 및 필요시 법적 절차를 진행합니다.</p>
         </details>
         <details>
           <summary>거절하면 불이익이 있나요?</summary>
@@ -1351,8 +1351,8 @@ ${renderHead('desktop')}
           <p>물론입니다. 언제든 활동 중단을 요청하실 수 있고, 등록 정보 일체 삭제도 가능합니다. VibeTime은 들어오는 것보다 나가는 것이 자유로운 구조입니다.</p>
         </details>
         <details>
-          <summary>유흥업과 무엇이 다른가요?</summary>
-          <p>VibeTime은 유흥이 아닙니다. 호스트와 뮤즈 모두 동등한 사교 참여자이며, 운영팀이 사전·사후 모두 개입합니다. 신체 접촉·강요·과음 분위기는 운영 정책에 따라 즉시 차단되며, 위반 호스트는 영구 차단됩니다.</p>
+          <summary>기존 사교 서비스와 무엇이 다른가요?</summary>
+          <p>VibeTime은 단순한 만남 서비스가 아닙니다. 호스트와 뮤즈 모두 동등한 사교 참여자이며, 운영팀이 사전·사후 모두 개입합니다. 부적절한 요구나 무례한 행동은 운영 정책에 따라 즉시 제한되며, 매너 위반 호스트는 영구 제한됩니다.</p>
         </details>
       </div>
     </div>
